@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrição de demonstração</title>
+<h1>Inscrição para oficina</h1>
+<p>Use dados fictícios; nada é guardado.</p>
+<form id="inscricao" method="get">
+  <p><label for="nome">Nome fictício</label><br>
+    <input id="nome" name="nome" autocomplete="off" required></p>
+  <p><label for="codigo">Código</label><br>
+    <input id="codigo" name="codigo" pattern="[A-Z]{2}[0-9]{3}"
+           aria-describedby="formato" required></p>
+  <p id="formato">Duas letras e três algarismos, como AB123.</p>
+  <fieldset>
+    <legend>Turno pretendido</legend>
+    <label><input type="radio" name="turno" value="m" required>
+      Manhã</label>
+    <label><input type="radio" name="turno" value="t"> Tarde</label>
+  </fieldset>
+  <p><label for="oficina">Oficina</label>
+  <select id="oficina" name="oficina" required>
+    <option value="">Escolher</option>
+    <optgroup label="Web">
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+    </optgroup>
+  </select></p>
+  <label><input type="checkbox" name="material" value="sim">
+    Pretendo material de apoio</label>
+  <p><button>Simular inscrição</button></p>
+</form>
+<p id="estado" role="status"></p>
+<script src="app.js" defer></script>

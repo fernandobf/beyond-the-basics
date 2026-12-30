@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validação de inscrição fictícia</title>
+  <script src="formulario.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Inscrição de demonstração</h1>
+    <p>Não é necessário introduzir dados pessoais.</p>
+    <noscript><p>Ative JavaScript para executar a simulação.</p></noscript>
+    <form id="inscricao" hidden>
+      <label for="oficina">Oficina</label>
+      <select id="oficina" name="oficina" required
+              aria-describedby="mensagem">
+        <option value="">Escolher</option>
+        <option value="web">Fundamentos da Web</option>
+        <option value="leitura">Leitura digital</option>
+      </select>
+      <button type="submit">Simular inscrição</button>
+    </form>
+    <p id="mensagem" role="status"></p>
+  </main>
+</body>
+</html>

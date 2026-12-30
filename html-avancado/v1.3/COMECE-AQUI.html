@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="pt-PT">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comece aqui — HTML Avançado v1.3</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--ink:#252c30;--muted:#515a5d;--orange:#b4391b;--green:#195542;--bg:#fcfaf7;--line:#ded5cd}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.6 system-ui,sans-serif}
+header{background:#1b2226;color:#fff;padding:2rem max(1.25rem,calc((100vw - 72rem)/2));border-top:.5rem solid #e34f26}
+header p{margin:0;color:#e5e5e5}h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;margin:.5rem 0}main{max-width:72rem;margin:auto;padding:1.5rem}
+h2{font-size:1.6rem;line-height:1.25;margin-top:0}h3{font-size:1.2rem}a{color:var(--orange);text-underline-offset:.2em}a:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid #ad4518;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.5rem 1rem;margin:1.25rem 0 2rem}nav a{display:block;padding:.6rem;background:white;border:1px solid var(--line);border-radius:.35rem}
+section,.guide{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:clamp(1rem,3vw,2rem);margin:1rem 0 1.6rem;scroll-margin-top:1rem}details{border-top:1px solid var(--line);padding:.7rem 0}summary{cursor:pointer;line-height:1.7}summary code{font-size:1.05rem;font-weight:700;color:var(--green)}.meta,.filename,summary span{color:var(--muted);font-size:.875rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--green);overflow-wrap:anywhere}
+pre{white-space:pre;overflow:auto;max-width:100%;padding:1rem;border-radius:.35rem;background:#1b2226;color:#fff;font-size:.88rem;line-height:1.5}pre code{color:#f5f5f5;overflow-wrap:normal}
+.skip{position:absolute;left:1rem;top:-10rem;background:#fff;color:#8f2f1a;padding:1rem;z-index:10}.skip:focus{top:1rem}
+footer{padding:1.5rem;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+</style></head>
+<body><a class="skip" href="#inicio">Saltar para o conteúdo</a>
+<header><p>BEYOND THE BASICS · VOLUME 01 · v1.3</p><h1>HTML Avançado<br>Muito além das tags</h1><p>Material complementar do livro · Fernando Bravo Figueroa</p></header>
+<main id="inicio">
+<div class="guide"><h2>Do livro ao código</h2><ol>
+<li>Extraia o ZIP completo. Mantenha todos os ficheiros nas suas pastas.</li>
+<li>Escolha o capítulo abaixo ou pressione <kbd>Ctrl</kbd>+<kbd>F</kbd> (no macOS, <kbd>Cmd</kbd>+<kbd>F</kbd>) e procure o identificador, por exemplo C01.01.</li>
+<li>Abra o laboratório ou expanda o bloco de código. Faça alterações numa cópia, sem mudar os ficheiros de referência.</li></ol>
+<p><strong>Laboratório:</strong> página ou recurso associado à atividade. <strong>Excerto:</strong> fragmento para ler e estudar, nem sempre executável isoladamente; alguns contêm erros intencionais. Não introduza dados pessoais.</p>
+<details><summary>Quando usar um servidor HTTP local?</summary>
+<p>A maioria dos exercícios funciona por abertura direta (<code>file://</code>). Nos capítulos 2, 10 e 16, use HTTP quando o livro indicar. Se já tem Python 3, numa janela de terminal aberta na pasta <code>v1.3</code>, execute:</p>
+<pre><code>python -m http.server 8000 --bind 127.0.0.1</code></pre>
+<p>Se necessário, substitua <code>python</code> por <code>py</code> em Windows ou <code>python3</code> noutros sistemas. Abra <a href="http://127.0.0.1:8000/COMECE-AQUI.html">http://127.0.0.1:8000/COMECE-AQUI.html</a>. Para terminar, Ctrl+C. Se a porta estiver ocupada, escolha outra e adapte o endereço. O servidor de teste não é um backend nem um alojamento de produção.</p>
+</details><p>Prefere consultar no GitHub? Utilize <a href="INDICE.md">INDICE.md</a>. As referências técnicas e o relatório de verificações estão na pasta <a href="documentacao/REFERENCIAS.md">documentação</a>.</p></div>
+<h2>Escolha um capítulo</h2><nav aria-label="Capítulos"><a href="#capitulo-01">01 · História e evolução da Web</a><a href="#capitulo-02">02 · Arquitetura e comunicação na Web</a><a href="#capitulo-03">03 · Como os navegadores funcionam</a><a href="#capitulo-04">04 · Anatomia e sintaxe profunda do HTML</a><a href="#capitulo-05">05 · DOM: Document Object Model</a><a href="#capitulo-06">06 · Semântica e arquitetura da informação</a><a href="#capitulo-07">07 · Navegação, listas e dados tabulares</a><a href="#capitulo-08">08 · Formulários HTML profissionais</a><a href="#capitulo-09">09 · Elementos interativos e recursos nativos</a><a href="#capitulo-10">10 · Imagens, vídeo, áudio e conteúdos incorporados</a><a href="#capitulo-11">11 · Fundamentos da acessibilidade Web</a><a href="#capitulo-12">12 · Implementação de interfaces acessíveis</a><a href="#capitulo-13">13 · WAI-ARIA e auditorias de acessibilidade</a><a href="#capitulo-14">14 · SEO técnico e descoberta de conteúdos</a><a href="#capitulo-15">15 · Metadados, Social Media e Web Semântica</a><a href="#capitulo-16">16 · Web Performance e otimização</a><a href="#capitulo-17">17 · Segurança e privacidade na camada Web</a><a href="#capitulo-18">18 · Reutilização, templates e componentes</a><a href="#capitulo-19">19 · Qualidade, compatibilidade e workflow profissional</a><a href="#capitulo-20">20 · Projeto integrador: do código à publicação</a><a href="#capitulo-21">21 · Caderno de casos profissionais</a><a href="#capitulo-22">22 · Apêndices de consulta profissional</a></nav><section id="capitulo-01"><h2>Capítulo 01 — História e evolução da Web</h2><p class="meta">PDF: p. 8 · 2 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/01-historia/index.html">Biblioteca Horizonte</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C01.01</code> <span>p. 13 · laboratório · index.html</span></summary><p><a href="laboratorios/01-historia/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C01.01"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Biblioteca Horizonte&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Biblioteca Horizonte&lt;/h1&gt;
+    &lt;nav aria-label=&quot;Principal&quot;&gt;
+      &lt;a href=&quot;#horarios&quot;&gt;Horários&lt;/a&gt;
+      &lt;a href=&quot;#contactos&quot;&gt;Contactos&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id=&quot;horarios&quot;&gt;
+      &lt;h2&gt;Horários&lt;/h2&gt;
+      &lt;p&gt;Segunda a sexta, das 9h às 18h.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section id=&quot;contactos&quot;&gt;
+      &lt;h2&gt;Contactos&lt;/h2&gt;
+      &lt;p&gt;Ao balcão de informação.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;Projeto de aprendizagem.&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C01.02</code> <span>p. 16 · excerto (consultar contexto) · C01.02.html</span></summary><p><a href="exemplos/capitulo-01/C01.02.html">Abrir ficheiro original: C01.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C01.02"><code>&lt;p&gt;Próxima visita: &lt;time datetime=&quot;2027-01-15&quot;&gt;15 de janeiro&lt;/time&gt;.&lt;/p&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-02"><h2>Capítulo 02 — Arquitetura e comunicação na Web</h2><p class="meta">PDF: p. 19 · 7 blocos de código</p><h3>Laboratórios</h3><p>Compare a abertura direta com HTTP local. Use a página para observar pedidos e estados.</p><ul class="labs"><li><a href="laboratorios/02-http/index.html">Pesquisa local</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C02.01</code> <span>p. 22 · excerto (consultar contexto) · C02.01.http</span></summary><p><a href="exemplos/capitulo-02/C02.01.http">Abrir ficheiro original: C02.01.http</a> <span class="meta">— http</span></p><pre tabindex="0" aria-label="Código C02.01"><code>GET /catalogo?q=html HTTP/1.1
+Host: biblioteca.example
+Accept: text/html
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 11
+
+&lt;p&gt;Ola!&lt;/p&gt;</code></pre></details><details><summary><code>C02.02</code> <span>p. 26 · laboratório · index.html</span></summary><p><a href="laboratorios/02-http/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C02.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Pesquisa local&lt;/title&gt;
+&lt;h1&gt;Pesquisa de demonstração&lt;/h1&gt;
+&lt;form action=&quot;index.html&quot; method=&quot;get&quot;&gt;
+  &lt;label for=&quot;q&quot;&gt;Termo de pesquisa&lt;/label&gt;
+  &lt;input id=&quot;q&quot; name=&quot;q&quot; value=&quot;HTML&quot;&gt;
+  &lt;button&gt;Pesquisar&lt;/button&gt;
+&lt;/form&gt;
+&lt;p&gt;&lt;a href=&quot;inexistente.html&quot;&gt;Simular 404&lt;/a&gt;&lt;/p&gt;</code></pre></details><details><summary><code>C02.03</code> <span>p. 26 · excerto (consultar contexto) · C02.03.txt</span></summary><p><a href="exemplos/capitulo-02/C02.03.txt">Abrir ficheiro original: C02.03.txt</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C02.03"><code>https://biblioteca.example/catalogo?tema=historia#resultados</code></pre></details><details><summary><code>C02.04</code> <span>p. 27 · excerto (consultar contexto) · C02.04.http</span></summary><p><a href="exemplos/capitulo-02/C02.04.http">Abrir ficheiro original: C02.04.http</a> <span class="meta">— http</span></p><pre tabindex="0" aria-label="Código C02.04"><code>GET /catalogo?tema=historia HTTP/1.1
+Host: biblioteca.example
+Accept: text/html</code></pre></details><details><summary><code>C02.05</code> <span>p. 27 · excerto (consultar contexto) · C02.05.http</span></summary><p><a href="exemplos/capitulo-02/C02.05.http">Abrir ficheiro original: C02.05.http</a> <span class="meta">— http</span></p><pre tabindex="0" aria-label="Código C02.05"><code>HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: max-age=60
+
+&lt;!doctype html&gt;
+&lt;title&gt;Catálogo&lt;/title&gt;
+&lt;h1&gt;História&lt;/h1&gt;</code></pre></details><details><summary><code>C02.06</code> <span>p. 28 · laboratório · servidor.py</span></summary><p><a href="laboratorios/02-http/servidor.py">Abrir ficheiro original: servidor.py</a> <span class="meta">— python</span></p><pre tabindex="0" aria-label="Código C02.06"><code>from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlsplit
+
+class Demo(BaseHTTPRequestHandler):
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path == &quot;/catalogo&quot;:
+            status = 200
+            body = &quot;&lt;h1&gt;Catálogo de demonstração&lt;/h1&gt;&quot;
+        else:
+            status = 404
+            body = &quot;&lt;h1&gt;Recurso não encontrado&lt;/h1&gt;&quot;
+        self.send_response(status)
+        self.send_header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+        self.send_header(&quot;Cache-Control&quot;, &quot;no-store&quot;)
+        self.end_headers()
+        self.wfile.write(
+            (&quot;&lt;!doctype html&gt;&lt;html lang=&#x27;pt-PT&#x27;&gt;&lt;head&gt;&quot;
+             &quot;&lt;meta charset=&#x27;utf-8&#x27;&gt;&lt;title&gt;Demo HTTP&lt;/title&gt;&quot;
+             &quot;&lt;/head&gt;&lt;body&gt;&quot; + body + &quot;&lt;/body&gt;&lt;/html&gt;&quot;).encode()
+        )
+
+HTTPServer((&quot;127.0.0.1&quot;, 8001), Demo).serve_forever()</code></pre></details><details><summary><code>C02.07</code> <span>p. 29 · excerto (consultar contexto) · C02.07.sh</span></summary><p><a href="exemplos/capitulo-02/C02.07.sh">Abrir ficheiro original: C02.07.sh</a> <span class="meta">— bash</span></p><pre tabindex="0" aria-label="Código C02.07"><code>python servidor.py
+# Noutro terminal:
+curl -i http://127.0.0.1:8001/catalogo
+curl -i http://127.0.0.1:8001/inexistente</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-03"><h2>Capítulo 03 — Como os navegadores funcionam</h2><p class="meta">PDF: p. 32 · 6 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/03-navegador/index.html">Biblioteca</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C03.01</code> <span>p. 33 · excerto (consultar contexto) · C03.01.html</span></summary><p><a href="exemplos/capitulo-03/C03.01.html">Abrir ficheiro original: C03.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C03.01"><code>&lt;p&gt;Introdução &lt;div&gt;Detalhes&lt;/div&gt;</code></pre></details><details><summary><code>C03.02</code> <span>p. 38 · laboratório · index.html</span></summary><p><a href="laboratorios/03-navegador/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C03.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Biblioteca&lt;/title&gt;
+  &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1 id=&quot;titulo&quot;&gt;Biblioteca&lt;/h1&gt;
+    &lt;p&gt;Bem-vindo ao catálogo.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C03.03</code> <span>p. 39 · laboratório · app.js</span></summary><p><a href="laboratorios/03-navegador/app.js">Abrir ficheiro original: app.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C03.03"><code>const titulo = document.querySelector(&quot;#titulo&quot;);
+console.log(&quot;Script:&quot;, titulo.textContent);
+document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; {
+  console.log(&quot;DOM pronto&quot;);
+});
+window.addEventListener(&quot;load&quot;, () =&gt; {
+  console.log(&quot;Página carregada&quot;);
+});</code></pre></details><details><summary><code>C03.04</code> <span>p. 40 · excerto (consultar contexto) · C03.04.html</span></summary><p><a href="exemplos/capitulo-03/C03.04.html">Abrir ficheiro original: C03.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C03.04"><code>&lt;p&gt;Este é um &lt;strong&gt;texto importante&lt;/strong&gt;.&lt;/p&gt;</code></pre></details><details><summary><code>C03.05</code> <span>p. 40 · excerto (consultar contexto) · C03.05.html</span></summary><p><a href="exemplos/capitulo-03/C03.05.html">Abrir ficheiro original: C03.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C03.05"><code>&lt;!-- Antipadrão: um div não pertence a um p. --&gt;
+&lt;p&gt;Uma introdução
+  &lt;div&gt;Detalhes&lt;/div&gt;
+&lt;/p&gt;</code></pre></details><details><summary><code>C03.06</code> <span>p. 42 · excerto (consultar contexto) · C03.06.js</span></summary><p><a href="exemplos/capitulo-03/C03.06.js">Abrir ficheiro original: C03.06.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C03.06"><code>console.log(document.readyState);
+console.log(document.querySelector(&quot;main&quot;)?.outerHTML);
+console.log(performance.getEntriesByType(&quot;navigation&quot;)[0]);</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-04"><h2>Capítulo 04 — Anatomia e sintaxe profunda do HTML</h2><p class="meta">PDF: p. 45 · 6 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/04-sintaxe/estrutura.html">Conceitos de HTML</a> <span class="filename">estrutura.html</span></li><li><a href="laboratorios/04-sintaxe/index.html">Serviços | Biblioteca Horizonte</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C04.01</code> <span>p. 46 · excerto (consultar contexto) · C04.01.html</span></summary><p><a href="exemplos/capitulo-04/C04.01.html">Abrir ficheiro original: C04.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C04.01"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Catálogo da biblioteca Horizonte.&quot;&gt;
+  &lt;title&gt;Catálogo | Biblioteca Horizonte&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Catálogo&lt;/h1&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C04.02</code> <span>p. 50 · excerto (consultar contexto) · C04.02.html</span></summary><p><a href="exemplos/capitulo-04/C04.02.html">Abrir ficheiro original: C04.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C04.02"><code>&lt;a href=&quot;catalogo.html&quot;&gt;&lt;button&gt;Catálogo&lt;/button&gt;&lt;/a&gt;</code></pre></details><details><summary><code>C04.03</code> <span>p. 51 · laboratório · index.html</span></summary><p><a href="laboratorios/04-sintaxe/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C04.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Serviços | Biblioteca Horizonte&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Serviços&lt;/h1&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Empréstimos&lt;/h2&gt;
+      &lt;p&gt;O empréstimo é &lt;strong&gt;gratuito&lt;/strong&gt;.&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Livros&lt;/li&gt;
+        &lt;li&gt;Revistas&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;Use &amp;lt;main&amp;gt; para o conteúdo principal.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C04.04</code> <span>p. 52 · excerto (consultar contexto) · C04.04.html</span></summary><p><a href="exemplos/capitulo-04/C04.04.html">Abrir ficheiro original: C04.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C04.04"><code>&lt;!-- Presença do atributo: botão indisponível. --&gt;
+&lt;button type=&quot;submit&quot; disabled&gt;Reservar&lt;/button&gt;
+
+&lt;!-- Ausência do atributo: botão disponível. --&gt;
+&lt;button type=&quot;submit&quot;&gt;Reservar&lt;/button&gt;</code></pre></details><details><summary><code>C04.05</code> <span>p. 53 · excerto (consultar contexto) · C04.05.html</span></summary><p><a href="exemplos/capitulo-04/C04.05.html">Abrir ficheiro original: C04.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C04.05"><code>&lt;p&gt;O elemento &amp;lt;p&amp;gt; representa um parágrafo.&lt;/p&gt;
+&lt;p&gt;Livros &amp;amp; revistas&lt;/p&gt;</code></pre></details><details><summary><code>C04.06</code> <span>p. 54 · laboratório · estrutura.html</span></summary><p><a href="laboratorios/04-sintaxe/estrutura.html">Abrir ficheiro original: estrutura.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C04.06"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Conceitos de HTML&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Elementos e atributos&lt;/h1&gt;
+    &lt;p&gt;Escreva &lt;code&gt;&amp;lt;p&amp;gt;&lt;/code&gt; para iniciar um parágrafo.&lt;/p&gt;
+    &lt;p&gt;Livros &amp;amp; revistas&lt;/p&gt;
+    &lt;button type=&quot;button&quot; disabled&gt;Indisponível&lt;/button&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-05"><h2>Capítulo 05 — DOM: Document Object Model</h2><p class="meta">PDF: p. 57 · 10 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/05-dom/acoes.html">Leitura do DOM</a> <span class="filename">acoes.html</span></li><li><a href="laboratorios/05-dom/index.html">DOM: Catálogo</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C05.01</code> <span>p. 57 · excerto (consultar contexto) · C05.01.html</span></summary><p><a href="exemplos/capitulo-05/C05.01.html">Abrir ficheiro original: C05.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C05.01"><code>&lt;main id=&quot;catalogo&quot;&gt;
+  &lt;h1&gt;Catálogo&lt;/h1&gt;
+  &lt;p&gt;Aprenda &lt;em&gt;HTML&lt;/em&gt;.&lt;/p&gt;
+&lt;/main&gt;</code></pre></details><details><summary><code>C05.02</code> <span>p. 59 · excerto (consultar contexto) · C05.02.html</span></summary><p><a href="exemplos/capitulo-05/C05.02.html">Abrir ficheiro original: C05.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C05.02"><code>&lt;label for=&quot;nome&quot;&gt;Nome&lt;/label&gt;
+&lt;input id=&quot;nome&quot; value=&quot;Ada&quot;&gt;</code></pre></details><details><summary><code>C05.03</code> <span>p. 60 · excerto (consultar contexto) · C05.03.js</span></summary><p><a href="exemplos/capitulo-05/C05.03.js">Abrir ficheiro original: C05.03.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C05.03"><code>const lista = document.querySelector(&quot;#livros&quot;);
+const item = document.createElement(&quot;li&quot;);
+item.textContent = &quot;Arquitetura Web&quot;;
+lista.append(item);</code></pre></details><details><summary><code>C05.04</code> <span>p. 62 · laboratório · index.html</span></summary><p><a href="laboratorios/05-dom/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C05.04"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;DOM: Catálogo&lt;/title&gt;
+&lt;h1&gt;Catálogo&lt;/h1&gt;
+&lt;form id=&quot;livro&quot;&gt;
+  &lt;label for=&quot;titulo&quot;&gt;Novo título&lt;/label&gt;
+  &lt;input id=&quot;titulo&quot; name=&quot;titulo&quot; required&gt;
+  &lt;button&gt;Adicionar&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id=&quot;livros&quot;&gt;&lt;li&gt;Arquitetura Web&lt;/li&gt;&lt;/ul&gt;
+&lt;p id=&quot;estado&quot; role=&quot;status&quot;&gt;1 livro&lt;/p&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre></details><details><summary><code>C05.05</code> <span>p. 62 · laboratório · app.js</span></summary><p><a href="laboratorios/05-dom/app.js">Abrir ficheiro original: app.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C05.05"><code>const form = document.querySelector(&quot;#livro&quot;);
+const lista = document.querySelector(&quot;#livros&quot;);
+const campo = document.querySelector(&quot;#titulo&quot;);
+const estado = document.querySelector(&quot;#estado&quot;);
+
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  const titulo = campo.value.trim();
+  if (!titulo) return;
+  const item = document.createElement(&quot;li&quot;);
+  item.textContent = titulo;
+  lista.append(item);
+  estado.textContent = lista.children.length + &quot; livros&quot;;
+  form.reset();
+  campo.focus();
+});</code></pre></details><details><summary><code>C05.06</code> <span>p. 63 · excerto (consultar contexto) · C05.06.html</span></summary><p><a href="exemplos/capitulo-05/C05.06.html">Abrir ficheiro original: C05.06.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C05.06"><code>&lt;input id=&quot;titulo&quot; name=&quot;titulo&quot; value=&quot;História da Web&quot;&gt;</code></pre></details><details><summary><code>C05.07</code> <span>p. 63 · excerto (consultar contexto) · C05.07.js</span></summary><p><a href="exemplos/capitulo-05/C05.07.js">Abrir ficheiro original: C05.07.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C05.07"><code>const campo = document.getElementById(&quot;titulo&quot;);
+console.log(campo.getAttribute(&quot;value&quot;));
+console.log(campo.value);</code></pre></details><details><summary><code>C05.08</code> <span>p. 64 · excerto (consultar contexto) · C05.08.js</span></summary><p><a href="exemplos/capitulo-05/C05.08.js">Abrir ficheiro original: C05.08.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C05.08"><code>const lista = document.querySelectorAll(&quot;li&quot;);
+const nova = document.createElement(&quot;li&quot;);
+nova.textContent = &quot;História da acessibilidade&quot;;
+document.querySelector(&quot;ul&quot;)?.append(nova);
+console.log(lista.length);</code></pre></details><details><summary><code>C05.09</code> <span>p. 65 · laboratório · acoes.html</span></summary><p><a href="laboratorios/05-dom/acoes.html">Abrir ficheiro original: acoes.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C05.09"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Leitura do DOM&lt;/title&gt;
+  &lt;script src=&quot;acoes.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Lista de leitura&lt;/h1&gt;
+    &lt;label for=&quot;novo&quot;&gt;Novo título&lt;/label&gt;
+    &lt;input id=&quot;novo&quot; type=&quot;text&quot;&gt;
+    &lt;button id=&quot;adicionar&quot; type=&quot;button&quot;&gt;Adicionar&lt;/button&gt;
+    &lt;ul id=&quot;lista&quot;&gt;&lt;li&gt;História da Web&lt;/li&gt;&lt;/ul&gt;
+    &lt;p id=&quot;aviso&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C05.10</code> <span>p. 65 · laboratório · acoes.js</span></summary><p><a href="laboratorios/05-dom/acoes.js">Abrir ficheiro original: acoes.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C05.10"><code>const botao = document.getElementById(&quot;adicionar&quot;);
+const entrada = document.getElementById(&quot;novo&quot;);
+const lista = document.getElementById(&quot;lista&quot;);
+const aviso = document.getElementById(&quot;aviso&quot;);
+
+botao.addEventListener(&quot;click&quot;, () =&gt; {
+  const titulo = entrada.value.trim();
+  if (!titulo) {
+    aviso.textContent = &quot;Introduza um título.&quot;;
+    entrada.focus();
+    return;
+  }
+  const item = document.createElement(&quot;li&quot;);
+  item.textContent = titulo;
+  lista.append(item);
+  aviso.textContent = &quot;Título adicionado.&quot;;
+  entrada.value = &quot;&quot;;
+  entrada.focus();
+});</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-06"><h2>Capítulo 06 — Semântica e arquitetura da informação</h2><p class="meta">PDF: p. 69 · 4 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/06-semantica/index.html">Notícias | Biblioteca Horizonte</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C06.01</code> <span>p. 71 · excerto (consultar contexto) · C06.01.html</span></summary><p><a href="exemplos/capitulo-06/C06.01.html">Abrir ficheiro original: C06.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C06.01"><code>&lt;p&gt;&lt;time datetime=&quot;2026-12-27&quot;&gt;27 de dezembro de 2026&lt;/time&gt;&lt;/p&gt;
+&lt;p&gt;Execute &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; para guardar.&lt;/p&gt;
+&lt;p&gt;O elemento &lt;code&gt;&amp;lt;main&amp;gt;&lt;/code&gt; identifica
+   o conteúdo principal.&lt;/p&gt;</code></pre></details><details><summary><code>C06.02</code> <span>p. 74 · laboratório · index.html</span></summary><p><a href="laboratorios/06-semantica/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C06.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Notícias | Biblioteca Horizonte&lt;/title&gt;
+&lt;header&gt;
+  &lt;p&gt;Biblioteca Horizonte&lt;/p&gt;
+  &lt;nav aria-label=&quot;Principal&quot;&gt;
+    &lt;a href=&quot;#noticia&quot;&gt;Notícia&lt;/a&gt; |
+    &lt;a href=&quot;#relacionados&quot;&gt;Relacionados&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article id=&quot;noticia&quot;&gt;
+    &lt;header&gt;
+      &lt;h1&gt;Nova sala de leitura&lt;/h1&gt;
+      &lt;p&gt;&lt;time datetime=&quot;2026-12-27&quot;&gt;27/12/2026&lt;/time&gt;&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;A biblioteca dispõe de um novo espaço de estudo.&lt;/p&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Como utilizar&lt;/h2&gt;
+      &lt;p&gt;Os lugares são disponibilizados por ordem de chegada.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+  &lt;aside id=&quot;relacionados&quot;&gt;
+    &lt;h2&gt;Informações relacionadas&lt;/h2&gt;
+    &lt;p&gt;A entrada na biblioteca é gratuita.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;&lt;p&gt;Projeto pedagógico fictício.&lt;/p&gt;&lt;/footer&gt;</code></pre></details><details><summary><code>C06.03</code> <span>p. 75 · excerto (consultar contexto) · C06.03.html</span></summary><p><a href="exemplos/capitulo-06/C06.03.html">Abrir ficheiro original: C06.03.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C06.03"><code>&lt;article&gt;
+  &lt;h2&gt;Oficina de leitura digital&lt;/h2&gt;
+  &lt;p&gt;Data: &lt;time datetime=&quot;2027-01-15&quot;&gt;15 de janeiro&lt;/time&gt;&lt;/p&gt;
+  &lt;figure&gt;
+    &lt;img src=&quot;sala.jpg&quot; alt=&quot;Três mesas de leitura junto à janela&quot;&gt;
+    &lt;figcaption&gt;Espaço destinado às oficinas.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;p&gt;Inscrições no balcão de informação.&lt;/p&gt;
+&lt;/article&gt;</code></pre></details><details><summary><code>C06.04</code> <span>p. 77 · excerto (consultar contexto) · C06.04.html</span></summary><p><a href="exemplos/capitulo-06/C06.04.html">Abrir ficheiro original: C06.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C06.04"><code>&lt;header&gt;
+  &lt;h1&gt;Notícias da biblioteca&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Horários durante as férias&lt;/h2&gt;
+    &lt;p&gt;Publicado em &lt;time datetime=&quot;2026-12-27&quot;&gt;27 de dezembro&lt;/time&gt;.&lt;/p&gt;
+    &lt;p&gt;Consulte os novos horários no balcão.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;
+    &lt;h2&gt;Informações relacionadas&lt;/h2&gt;
+    &lt;p&gt;Conheça também as oficinas de janeiro.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-07"><h2>Capítulo 07 — Navegação, listas e dados tabulares</h2><p class="meta">PDF: p. 80 · 5 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/07-navegacao/horarios.html">Horários da biblioteca</a> <span class="filename">horarios.html</span></li><li><a href="laboratorios/07-navegacao/index.html">Catálogo | Horizonte</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C07.01</code> <span>p. 83 · excerto (consultar contexto) · C07.01.html</span></summary><p><a href="exemplos/capitulo-07/C07.01.html">Abrir ficheiro original: C07.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C07.01"><code>&lt;ul&gt;
+  &lt;li&gt;Programação
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Design de interação&lt;/li&gt;
+&lt;/ul&gt;
+&lt;dl&gt;
+  &lt;dt&gt;DOM&lt;/dt&gt;&lt;dd&gt;Modelo de objetos do documento.&lt;/dd&gt;
+  &lt;dt&gt;HTTP&lt;/dt&gt;&lt;dd&gt;Protocolo de transferência de recursos.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre></details><details><summary><code>C07.02</code> <span>p. 84 · excerto (consultar contexto) · C07.02.html</span></summary><p><a href="exemplos/capitulo-07/C07.02.html">Abrir ficheiro original: C07.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C07.02"><code>&lt;table&gt;
+  &lt;caption&gt;Reservas por sala, em janeiro&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th rowspan=&quot;2&quot; scope=&quot;col&quot;&gt;Sala&lt;/th&gt;
+      &lt;th colspan=&quot;2&quot; id=&quot;periodo&quot;&gt;Período&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;&lt;th id=&quot;manha&quot;&gt;Manhã&lt;/th&gt;&lt;th id=&quot;tarde&quot;&gt;Tarde&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th id=&quot;sala-a&quot; scope=&quot;row&quot;&gt;A&lt;/th&gt;
+      &lt;td headers=&quot;sala-a periodo manha&quot;&gt;4&lt;/td&gt;
+      &lt;td headers=&quot;sala-a periodo tarde&quot;&gt;6&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></details><details><summary><code>C07.03</code> <span>p. 86 · laboratório · index.html</span></summary><p><a href="laboratorios/07-navegacao/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C07.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Catálogo | Horizonte&lt;/title&gt;
+&lt;h1&gt;Catálogo&lt;/h1&gt;
+&lt;nav aria-label=&quot;Nesta página&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#categorias&quot;&gt;Categorias&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#disponibilidade&quot;&gt;Disponibilidade&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+  &lt;h2 id=&quot;categorias&quot;&gt;Categorias&lt;/h2&gt;
+  &lt;ul&gt;&lt;li&gt;Web&lt;/li&gt;&lt;li&gt;Informática&lt;/li&gt;&lt;/ul&gt;
+  &lt;h2 id=&quot;disponibilidade&quot;&gt;Disponibilidade&lt;/h2&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Exemplares de referência&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;Livro&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Disponíveis&lt;/th&gt;
+    &lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;HTML&lt;/th&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;HTTP&lt;/th&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/main&gt;</code></pre></details><details><summary><code>C07.04</code> <span>p. 87 · excerto (consultar contexto) · C07.04.html</span></summary><p><a href="exemplos/capitulo-07/C07.04.html">Abrir ficheiro original: C07.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C07.04"><code>&lt;a href=&quot;../horarios.html&quot;&gt;Horários de abertura&lt;/a&gt;
+&lt;a href=&quot;#resultados&quot;&gt;Ir para os resultados&lt;/a&gt;</code></pre></details><details><summary><code>C07.05</code> <span>p. 88 · laboratório · horarios.html</span></summary><p><a href="laboratorios/07-navegacao/horarios.html">Abrir ficheiro original: horarios.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C07.05"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Horários da biblioteca&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Horários&lt;/h1&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Atendimento presencial por período&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Dia&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Manhã&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Tarde&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;Segunda a sexta&lt;/th&gt;
+          &lt;td&gt;09:00–12:30&lt;/td&gt;
+          &lt;td&gt;14:00–18:00&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;Sábado&lt;/th&gt;
+          &lt;td&gt;10:00–12:00&lt;/td&gt;
+          &lt;td&gt;Encerrado&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-08"><h2>Capítulo 08 — Formulários HTML profissionais</h2><p class="meta">PDF: p. 92 · 7 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/08-formularios/dados.html">Observação de dados</a> <span class="filename">dados.html</span></li><li><a href="laboratorios/08-formularios/index.html">Inscrição de demonstração</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C08.01</code> <span>p. 96 · excerto (consultar contexto) · C08.01.js</span></summary><p><a href="exemplos/capitulo-08/C08.01.js">Abrir ficheiro original: C08.01.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C08.01"><code>const campo = document.querySelector(&quot;#codigo&quot;);
+campo.addEventListener(&quot;input&quot;, () =&gt; {
+  campo.setCustomValidity(&quot;&quot;);
+  if (campo.value &amp;&amp; !/^[A-Z]{2}[0-9]{3}$/.test(campo.value)) {
+    campo.setCustomValidity(&quot;Use duas letras e três algarismos.&quot;);
+  }
+});</code></pre></details><details><summary><code>C08.02</code> <span>p. 98 · laboratório · index.html</span></summary><p><a href="laboratorios/08-formularios/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C08.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Inscrição de demonstração&lt;/title&gt;
+&lt;h1&gt;Inscrição para oficina&lt;/h1&gt;
+&lt;p&gt;Use dados fictícios; nada é guardado.&lt;/p&gt;
+&lt;form id=&quot;inscricao&quot; method=&quot;get&quot;&gt;
+  &lt;p&gt;&lt;label for=&quot;nome&quot;&gt;Nome fictício&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&quot;nome&quot; name=&quot;nome&quot; autocomplete=&quot;off&quot; required&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;codigo&quot;&gt;Código&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&quot;codigo&quot; name=&quot;codigo&quot; pattern=&quot;[A-Z]{2}[0-9]{3}&quot;
+           aria-describedby=&quot;formato&quot; required&gt;&lt;/p&gt;
+  &lt;p id=&quot;formato&quot;&gt;Duas letras e três algarismos, como AB123.&lt;/p&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Turno pretendido&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;turno&quot; value=&quot;m&quot; required&gt;
+      Manhã&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;turno&quot; value=&quot;t&quot;&gt; Tarde&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;p&gt;&lt;label for=&quot;oficina&quot;&gt;Oficina&lt;/label&gt;
+  &lt;select id=&quot;oficina&quot; name=&quot;oficina&quot; required&gt;
+    &lt;option value=&quot;&quot;&gt;Escolher&lt;/option&gt;
+    &lt;optgroup label=&quot;Web&quot;&gt;
+      &lt;option value=&quot;html&quot;&gt;HTML&lt;/option&gt;
+      &lt;option value=&quot;css&quot;&gt;CSS&lt;/option&gt;
+    &lt;/optgroup&gt;
+  &lt;/select&gt;&lt;/p&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;material&quot; value=&quot;sim&quot;&gt;
+    Pretendo material de apoio&lt;/label&gt;
+  &lt;p&gt;&lt;button&gt;Simular inscrição&lt;/button&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;p id=&quot;estado&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre></details><details><summary><code>C08.03</code> <span>p. 99 · laboratório · app.js</span></summary><p><a href="laboratorios/08-formularios/app.js">Abrir ficheiro original: app.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C08.03"><code>const form = document.querySelector(&quot;#inscricao&quot;);
+const estado = document.querySelector(&quot;#estado&quot;);
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  const dados = new FormData(form);
+  estado.textContent = &quot;Simulação válida; turno: &quot; +
+    (dados.get(&quot;turno&quot;) === &quot;m&quot; ? &quot;manhã&quot; : &quot;tarde&quot;) + &quot;.&quot;;
+});</code></pre></details><details><summary><code>C08.04</code> <span>p. 100 · excerto (consultar contexto) · C08.04.html</span></summary><p><a href="exemplos/capitulo-08/C08.04.html">Abrir ficheiro original: C08.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C08.04"><code>&lt;form action=&quot;/pesquisa&quot; method=&quot;get&quot;&gt;
+  &lt;label for=&quot;q&quot;&gt;Título&lt;/label&gt;
+  &lt;input id=&quot;q&quot; name=&quot;q&quot; type=&quot;search&quot; required&gt;
+  &lt;label&gt;
+    &lt;input type=&quot;checkbox&quot; name=&quot;disponivel&quot; value=&quot;sim&quot;&gt;
+    Apenas disponíveis
+  &lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Pesquisar&lt;/button&gt;
+&lt;/form&gt;</code></pre></details><details><summary><code>C08.05</code> <span>p. 101 · excerto (consultar contexto) · C08.05.html</span></summary><p><a href="exemplos/capitulo-08/C08.05.html">Abrir ficheiro original: C08.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C08.05"><code>&lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;
+&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot;
+       autocomplete=&quot;email&quot; required
+       aria-describedby=&quot;email-ajuda&quot;&gt;
+&lt;p id=&quot;email-ajuda&quot;&gt;Indique um endereço onde receba a confirmação.&lt;/p&gt;</code></pre></details><details><summary><code>C08.06</code> <span>p. 101 · laboratório · dados.html</span></summary><p><a href="laboratorios/08-formularios/dados.html">Abrir ficheiro original: dados.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C08.06"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Observação de dados&lt;/title&gt;
+  &lt;script src=&quot;dados.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Pesquisa de demonstração&lt;/h1&gt;
+    &lt;form id=&quot;pesquisa&quot;&gt;
+      &lt;label for=&quot;termo&quot;&gt;Termo&lt;/label&gt;
+      &lt;input id=&quot;termo&quot; name=&quot;q&quot; required&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;disponivel&quot;
+                    value=&quot;sim&quot;&gt; Apenas disponíveis&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Ver dados&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;h2&gt;Dados locais&lt;/h2&gt;
+    &lt;pre id=&quot;saida&quot; aria-live=&quot;polite&quot;&gt;&lt;/pre&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C08.07</code> <span>p. 102 · laboratório · dados.js</span></summary><p><a href="laboratorios/08-formularios/dados.js">Abrir ficheiro original: dados.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C08.07"><code>const form = document.getElementById(&quot;pesquisa&quot;);
+const saida = document.getElementById(&quot;saida&quot;);
+form.addEventListener(&quot;submit&quot;, (evento) =&gt; {
+  evento.preventDefault();
+  const dados = new FormData(form, evento.submitter);
+  const linhas = [...dados.entries()].map(
+    ([chave, valor]) =&gt; chave + &quot;: &quot; + valor
+  );
+  saida.textContent = linhas.join(&quot;\n&quot;);
+});</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-09"><h2>Capítulo 09 — Elementos interativos e recursos nativos</h2><p class="meta">PDF: p. 105 · 6 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/09-interacao/apoio.html">Informações de apoio</a> <span class="filename">apoio.html</span></li><li><a href="laboratorios/09-interacao/index.html">Serviços interativos</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C09.01</code> <span>p. 106 · excerto (consultar contexto) · C09.01.html</span></summary><p><a href="exemplos/capitulo-09/C09.01.html">Abrir ficheiro original: C09.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C09.01"><code>&lt;details&gt;
+  &lt;summary&gt;Como obter um cartão de leitor?&lt;/summary&gt;
+  &lt;p&gt;Consulte as condições ao balcão.&lt;/p&gt;
+&lt;/details&gt;</code></pre></details><details><summary><code>C09.02</code> <span>p. 110 · laboratório · index.html</span></summary><p><a href="laboratorios/09-interacao/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C09.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Serviços interativos&lt;/title&gt;
+&lt;h1&gt;Informações&lt;/h1&gt;
+&lt;details&gt;
+  &lt;summary&gt;Horários&lt;/summary&gt;
+  &lt;p&gt;Segunda a sexta, das 9h às 18h.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;button type=&quot;button&quot; popovertarget=&quot;ajuda&quot;&gt;Ajuda breve&lt;/button&gt;&lt;/p&gt;
+&lt;div id=&quot;ajuda&quot; popover&gt;Consulte a secção Contactos.&lt;/div&gt;
+&lt;p&gt;&lt;a id=&quot;mais&quot; href=&quot;#contactos&quot;&gt;Contactos&lt;/a&gt;&lt;/p&gt;
+&lt;dialog id=&quot;modal&quot; aria-labelledby=&quot;modal-titulo&quot;&gt;
+  &lt;h2 id=&quot;modal-titulo&quot;&gt;Contactos&lt;/h2&gt;
+  &lt;p&gt;Informação disponível no balcão.&lt;/p&gt;
+  &lt;form method=&quot;dialog&quot;&gt;&lt;button&gt;Fechar&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;
+&lt;section id=&quot;contactos&quot;&gt;
+  &lt;h2&gt;Contactos&lt;/h2&gt;&lt;p&gt;Informação disponível no balcão.&lt;/p&gt;
+&lt;/section&gt;
+&lt;label for=&quot;progresso&quot;&gt;Tarefas concluídas&lt;/label&gt;
+&lt;progress id=&quot;progresso&quot; max=&quot;4&quot; value=&quot;2&quot;&gt;2 de 4&lt;/progress&gt;
+&lt;p&gt;2 de 4&lt;/p&gt;
+&lt;label for=&quot;ocupacao&quot;&gt;Ocupação da sala&lt;/label&gt;
+&lt;meter id=&quot;ocupacao&quot; min=&quot;0&quot; max=&quot;20&quot; value=&quot;8&quot;&gt;8 de 20&lt;/meter&gt;
+&lt;p&gt;8 de 20 lugares ocupados&lt;/p&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre></details><details><summary><code>C09.03</code> <span>p. 110 · laboratório · app.js</span></summary><p><a href="laboratorios/09-interacao/app.js">Abrir ficheiro original: app.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C09.03"><code>const modal = document.querySelector(&quot;#modal&quot;);
+const link = document.querySelector(&quot;#mais&quot;);
+if (typeof modal.showModal === &quot;function&quot;) {
+  link.addEventListener(&quot;click&quot;, (evento) =&gt; {
+    // Deixar alternativas do link (Ctrl/clique, etc.) disponíveis.
+    if (evento.ctrlKey || evento.metaKey || evento.shiftKey ||
+        evento.altKey || evento.button !== 0) return;
+    evento.preventDefault();
+    modal.showModal();
+  });
+  modal.addEventListener(&quot;close&quot;, () =&gt; link.focus());
+}</code></pre></details><details><summary><code>C09.04</code> <span>p. 112 · excerto (consultar contexto) · C09.04.html</span></summary><p><a href="exemplos/capitulo-09/C09.04.html">Abrir ficheiro original: C09.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C09.04"><code>&lt;label for=&quot;carga&quot;&gt;Importação de catálogo&lt;/label&gt;
+&lt;progress id=&quot;carga&quot; max=&quot;100&quot; value=&quot;35&quot;&gt;35%&lt;/progress&gt;
+
+&lt;label for=&quot;lotacao&quot;&gt;Ocupação da sala&lt;/label&gt;
+&lt;meter id=&quot;lotacao&quot; min=&quot;0&quot; max=&quot;40&quot; value=&quot;24&quot;&gt;24 de 40&lt;/meter&gt;</code></pre></details><details><summary><code>C09.05</code> <span>p. 112 · excerto (consultar contexto) · C09.05.html</span></summary><p><a href="exemplos/capitulo-09/C09.05.html">Abrir ficheiro original: C09.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C09.05"><code>&lt;dialog id=&quot;confirmacao&quot; aria-labelledby=&quot;confirmacao-titulo&quot;&gt;
+  &lt;h2 id=&quot;confirmacao-titulo&quot;&gt;Cancelar inscrição?&lt;/h2&gt;
+  &lt;p&gt;Esta ação perde as alterações não guardadas.&lt;/p&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;button value=&quot;nao&quot;&gt;Continuar a editar&lt;/button&gt;
+    &lt;button value=&quot;sim&quot;&gt;Confirmar cancelamento&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre></details><details><summary><code>C09.06</code> <span>p. 113 · laboratório · apoio.html</span></summary><p><a href="laboratorios/09-interacao/apoio.html">Abrir ficheiro original: apoio.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C09.06"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Informações de apoio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Inscrições&lt;/h1&gt;
+    &lt;details&gt;
+      &lt;summary&gt;Que material devo trazer?&lt;/summary&gt;
+      &lt;p&gt;Um bloco de notas. Os restantes materiais são fornecidos.&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;details&gt;
+      &lt;summary&gt;Como posso cancelar?&lt;/summary&gt;
+      &lt;p&gt;Contacte o balcão da biblioteca.&lt;/p&gt;
+    &lt;/details&gt;
+    &lt;button type=&quot;button&quot; popovertarget=&quot;ajuda&quot;&gt;Ajuda rápida&lt;/button&gt;
+    &lt;div id=&quot;ajuda&quot; popover&gt;
+      &lt;p&gt;As inscrições são confirmadas no balcão.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Também pode consultar o balcão presencialmente.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-10"><h2>Capítulo 10 — Imagens, vídeo, áudio e conteúdos incorporados</h2><p class="meta">PDF: p. 116 · 6 blocos de código</p><h3>Laboratórios</h3><p>Pode abrir diretamente; compare com HTTP para investigar carregamento de recursos.</p><ul class="labs"><li><a href="laboratorios/10-media/index.html">Galeria de demonstração</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C10.01</code> <span>p. 117 · excerto (consultar contexto) · C10.01.html</span></summary><p><a href="exemplos/capitulo-10/C10.01.html">Abrir ficheiro original: C10.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C10.01"><code>&lt;img src=&quot;sala-640.jpg&quot;
+     srcset=&quot;sala-640.jpg 640w, sala-1280.jpg 1280w&quot;
+     sizes=&quot;(max-width: 700px) 100vw, 600px&quot;
+     width=&quot;1280&quot; height=&quot;720&quot;
+     alt=&quot;Sala de estudo com mesas de trabalho&quot;&gt;</code></pre></details><details><summary><code>C10.02</code> <span>p. 120 · excerto (consultar contexto) · C10.02.html</span></summary><p><a href="exemplos/capitulo-10/C10.02.html">Abrir ficheiro original: C10.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C10.02"><code>&lt;video controls preload=&quot;metadata&quot; width=&quot;640&quot; height=&quot;360&quot;
+       poster=&quot;capa.jpg&quot;&gt;
+  &lt;source src=&quot;introducao.webm&quot; type=&quot;video/webm&quot;&gt;
+  &lt;source src=&quot;introducao.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;legendas-pt.vtt&quot;
+         srclang=&quot;pt&quot; label=&quot;Português&quot; default&gt;
+  O navegador não suporta vídeo.
+&lt;/video&gt;
+&lt;p&gt;&lt;a href=&quot;transcricao.html&quot;&gt;Transcrição do vídeo&lt;/a&gt;&lt;/p&gt;</code></pre></details><details><summary><code>C10.03</code> <span>p. 122 · laboratório · index.html</span></summary><p><a href="laboratorios/10-media/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C10.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Galeria de demonstração&lt;/title&gt;
+&lt;style&gt;
+  img { max-width: 100%; height: auto; }
+  figure { margin: 0; max-width: 700px; }
+&lt;/style&gt;
+&lt;h1&gt;Galeria&lt;/h1&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;sala-480.png&quot;
+       srcset=&quot;sala-480.png 480w, sala-960.png 960w&quot;
+       sizes=&quot;(max-width: 720px) 100vw, 700px&quot;
+       width=&quot;960&quot; height=&quot;540&quot;
+       alt=&quot;Diagrama de uma sala com três mesas&quot;
+       decoding=&quot;async&quot;&gt;
+  &lt;figcaption&gt;Disposição ilustrativa de uma sala de leitura.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;details&gt;
+  &lt;summary&gt;Descrição da figura&lt;/summary&gt;
+  &lt;p&gt;Três mesas horizontais numa sala retangular.&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2&gt;Visita de demonstração&lt;/h2&gt;
+&lt;p&gt;Este vídeo de animação mostra as três mesas por etapas.&lt;/p&gt;
+&lt;video controls preload=&quot;metadata&quot; width=&quot;480&quot; height=&quot;270&quot;&gt;
+  &lt;source src=&quot;visita.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;legendas.vtt&quot; srclang=&quot;pt&quot;
+         label=&quot;Português&quot; default&gt;
+&lt;/video&gt;
+&lt;p&gt;Transcrição visual: são apresentadas três mesas, da esquerda
+para a direita. O vídeo não tem fala.&lt;/p&gt;</code></pre></details><details><summary><code>C10.04</code> <span>p. 123 · laboratório · legendas.vtt</span></summary><p><a href="laboratorios/10-media/legendas.vtt">Abrir ficheiro original: legendas.vtt</a> <span class="meta">— vtt</span></p><pre tabindex="0" aria-label="Código C10.04"><code>WEBVTT
+
+00:00:00.000 --&gt; 00:00:02.000
+[Esquema de sala: primeira mesa]
+
+00:00:02.000 --&gt; 00:00:04.000
+[Segunda mesa]
+
+00:00:04.000 --&gt; 00:00:06.000
+[Terceira mesa]</code></pre></details><details><summary><code>C10.05</code> <span>p. 125 · excerto (consultar contexto) · C10.05.html</span></summary><p><a href="exemplos/capitulo-10/C10.05.html">Abrir ficheiro original: C10.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C10.05"><code>&lt;img src=&quot;sala-480.png&quot;
+     srcset=&quot;sala-480.png 480w, sala-960.png 960w&quot;
+     sizes=&quot;(max-width: 600px) 90vw, 480px&quot;
+     width=&quot;480&quot; height=&quot;270&quot;
+     alt=&quot;Planta ilustrada da sala com três mesas&quot;&gt;</code></pre></details><details><summary><code>C10.06</code> <span>p. 125 · excerto (consultar contexto) · C10.06.js</span></summary><p><a href="exemplos/capitulo-10/C10.06.js">Abrir ficheiro original: C10.06.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C10.06"><code>const imagem = document.querySelector(&quot;img&quot;);
+console.log(imagem?.currentSrc);
+console.log(imagem?.naturalWidth);
+console.log(imagem?.getBoundingClientRect().width);</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-11"><h2>Capítulo 11 — Fundamentos da acessibilidade Web</h2><p class="meta">PDF: p. 129 · 1 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/11-acessibilidade/index.html">Escolher um serviço</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C11.01</code> <span>p. 134 · laboratório · index.html</span></summary><p><a href="laboratorios/11-acessibilidade/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C11.01"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Escolher um serviço&lt;/title&gt;
+&lt;h1&gt;Serviços da biblioteca&lt;/h1&gt;
+&lt;p&gt;Selecione um serviço para a demonstração.&lt;/p&gt;
+&lt;form action=&quot;index.html&quot; method=&quot;get&quot;&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Serviço&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;servico&quot; value=&quot;sala&quot; required&gt;
+      Sala de estudo&lt;/label&gt;&lt;br&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;servico&quot; value=&quot;pesquisa&quot;&gt;
+      Pesquisa bibliográfica&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;p&gt;&lt;button&gt;Continuar&lt;/button&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-12"><h2>Capítulo 12 — Implementação de interfaces acessíveis</h2><p class="meta">PDF: p. 140 · 8 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/12-interface/atalho.html">Navegação por teclado</a> <span class="filename">atalho.html</span></li><li><a href="laboratorios/12-interface/index.html">Serviços acessíveis</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C12.01</code> <span>p. 141 · excerto (consultar contexto) · C12.01.html</span></summary><p><a href="exemplos/capitulo-12/C12.01.html">Abrir ficheiro original: C12.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C12.01"><code>&lt;label for=&quot;email&quot;&gt;Correio eletrónico&lt;/label&gt;
+&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot;
+       aria-describedby=&quot;email-ajuda&quot; autocomplete=&quot;email&quot;&gt;
+&lt;p id=&quot;email-ajuda&quot;&gt;Usaremos para responder ao seu pedido.&lt;/p&gt;</code></pre></details><details><summary><code>C12.02</code> <span>p. 143 · excerto (consultar contexto) · C12.02.html</span></summary><p><a href="exemplos/capitulo-12/C12.02.html">Abrir ficheiro original: C12.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C12.02"><code>&lt;a class=&quot;skip&quot; href=&quot;#principal&quot;&gt;Saltar para o conteúdo&lt;/a&gt;
+&lt;nav aria-label=&quot;Principal&quot;&gt;...&lt;/nav&gt;
+&lt;main id=&quot;principal&quot; tabindex=&quot;-1&quot;&gt;
+  &lt;h1&gt;Serviços&lt;/h1&gt;
+&lt;/main&gt;</code></pre></details><details><summary><code>C12.03</code> <span>p. 145 · laboratório · index.html</span></summary><p><a href="laboratorios/12-interface/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C12.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Serviços acessíveis&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;a class=&quot;skip&quot; href=&quot;#principal&quot;&gt;Saltar para o conteúdo&lt;/a&gt;
+&lt;header&gt;&lt;p&gt;Biblioteca Horizonte&lt;/p&gt;
+  &lt;nav aria-label=&quot;Principal&quot;&gt;
+    &lt;a href=&quot;#horarios&quot;&gt;Horários&lt;/a&gt;
+    &lt;a href=&quot;#pedido&quot;&gt;Pedido&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main id=&quot;principal&quot; tabindex=&quot;-1&quot;&gt;
+  &lt;h1&gt;Serviços&lt;/h1&gt;
+  &lt;h2 id=&quot;horarios&quot;&gt;Horários&lt;/h2&gt;
+  &lt;p&gt;Segunda a sexta, 9h–18h.&lt;/p&gt;
+  &lt;h2 id=&quot;pedido&quot;&gt;Pedido de demonstração&lt;/h2&gt;
+  &lt;form method=&quot;get&quot;&gt;
+    &lt;label for=&quot;tema&quot;&gt;Tema&lt;/label&gt;
+    &lt;input id=&quot;tema&quot; name=&quot;tema&quot; required
+           aria-describedby=&quot;instrucao&quot;&gt;
+    &lt;p id=&quot;instrucao&quot;&gt;Indique um tema de estudo fictício.&lt;/p&gt;
+    &lt;button&gt;Continuar&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre></details><details><summary><code>C12.04</code> <span>p. 146 · laboratório · style.css</span></summary><p><a href="laboratorios/12-interface/style.css">Abrir ficheiro original: style.css</a> <span class="meta">— css</span></p><pre tabindex="0" aria-label="Código C12.04"><code>* { box-sizing: border-box; }
+body {
+  max-width: 46rem; margin: auto; padding: 1rem;
+  font: 1.1rem/1.6 system-ui, sans-serif;
+  color: #172027; background: #fdfbf8;
+}
+.skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%);
+}
+:focus-visible { outline: 3px solid #9b321b; outline-offset: 3px; }
+a { color: #97331b; }
+input, button { font: inherit; max-width: 100%; padding: .5rem; }
+label { display: block; }</code></pre></details><details><summary><code>C12.05</code> <span>p. 146 · excerto (consultar contexto) · C12.05.html</span></summary><p><a href="exemplos/capitulo-12/C12.05.html">Abrir ficheiro original: C12.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C12.05"><code>&lt;button type=&quot;button&quot;&gt;Pesquisar catálogo&lt;/button&gt;</code></pre></details><details><summary><code>C12.06</code> <span>p. 147 · excerto (consultar contexto) · C12.06.html</span></summary><p><a href="exemplos/capitulo-12/C12.06.html">Abrir ficheiro original: C12.06.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C12.06"><code>&lt;button type=&quot;button&quot; aria-label=&quot;Fechar mensagem&quot;&gt;
+  &lt;span aria-hidden=&quot;true&quot;&gt;×&lt;/span&gt;
+&lt;/button&gt;</code></pre></details><details><summary><code>C12.07</code> <span>p. 147 · excerto (consultar contexto) · C12.07.html</span></summary><p><a href="exemplos/capitulo-12/C12.07.html">Abrir ficheiro original: C12.07.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C12.07"><code>&lt;label for=&quot;tema&quot;&gt;Tema&lt;/label&gt;
+&lt;select id=&quot;tema&quot; name=&quot;tema&quot; aria-describedby=&quot;tema-ajuda&quot;&gt;
+  &lt;option value=&quot;historia&quot;&gt;História&lt;/option&gt;
+  &lt;option value=&quot;tecnologia&quot;&gt;Tecnologia&lt;/option&gt;
+&lt;/select&gt;
+&lt;p id=&quot;tema-ajuda&quot;&gt;Escolha um tema para filtrar o catálogo.&lt;/p&gt;</code></pre></details><details><summary><code>C12.08</code> <span>p. 148 · laboratório · atalho.html</span></summary><p><a href="laboratorios/12-interface/atalho.html">Abrir ficheiro original: atalho.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C12.08"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Navegação por teclado&lt;/title&gt;
+  &lt;style&gt;
+    .atalho { position: absolute; transform: translateY(-200%); }
+    .atalho:focus { transform: none; background: white; }
+    :focus-visible { outline: 3px solid #155839; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class=&quot;atalho&quot; href=&quot;#conteudo&quot;&gt;Saltar para o conteúdo&lt;/a&gt;
+  &lt;header&gt;
+    &lt;nav aria-label=&quot;Principal&quot;&gt;
+      &lt;a href=&quot;#horarios&quot;&gt;Horários&lt;/a&gt;
+      &lt;a href=&quot;#apoio&quot;&gt;Apoio&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main id=&quot;conteudo&quot; tabindex=&quot;-1&quot;&gt;
+    &lt;h1&gt;Serviços&lt;/h1&gt;
+    &lt;h2 id=&quot;horarios&quot;&gt;Horários&lt;/h2&gt;
+    &lt;p&gt;Segunda a sexta.&lt;/p&gt;
+    &lt;h2 id=&quot;apoio&quot;&gt;Apoio&lt;/h2&gt;
+    &lt;a href=&quot;mailto:apoio@example.invalid&quot;&gt;Enviar mensagem&lt;/a&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-13"><h2>Capítulo 13 — WAI-ARIA e auditorias de acessibilidade</h2><p class="meta">PDF: p. 151 · 7 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/13-aria/index.html">Auditoria de divulgação</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C13.01</code> <span>p. 153 · excerto (consultar contexto) · C13.01.html</span></summary><p><a href="exemplos/capitulo-13/C13.01.html">Abrir ficheiro original: C13.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C13.01"><code>&lt;button id=&quot;expansor&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot;
+        aria-controls=&quot;resposta&quot;&gt;Mostrar informações&lt;/button&gt;
+&lt;div id=&quot;resposta&quot; hidden&gt;
+  &lt;p&gt;O empréstimo dura 15 dias.&lt;/p&gt;
+&lt;/div&gt;</code></pre></details><details><summary><code>C13.02</code> <span>p. 153 · excerto (consultar contexto) · C13.02.js</span></summary><p><a href="exemplos/capitulo-13/C13.02.js">Abrir ficheiro original: C13.02.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C13.02"><code>const botao = document.querySelector(&quot;#expansor&quot;);
+const painel = document.querySelector(&quot;#resposta&quot;);
+botao.addEventListener(&quot;click&quot;, () =&gt; {
+  const abrir = painel.hidden;
+  painel.hidden = !abrir;
+  botao.setAttribute(&quot;aria-expanded&quot;, String(abrir));
+});</code></pre></details><details><summary><code>C13.03</code> <span>p. 157 · laboratório · index.html</span></summary><p><a href="laboratorios/13-aria/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C13.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Auditoria de divulgação&lt;/title&gt;
+&lt;h1&gt;Prazos&lt;/h1&gt;
+&lt;button id=&quot;expansor&quot; type=&quot;button&quot; hidden aria-expanded=&quot;true&quot;
+        aria-controls=&quot;resposta&quot;&gt;Informações de empréstimo&lt;/button&gt;
+&lt;div id=&quot;resposta&quot;&gt;&lt;p&gt;O empréstimo dura 15 dias.&lt;/p&gt;&lt;/div&gt;
+&lt;p id=&quot;estado&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre></details><details><summary><code>C13.04</code> <span>p. 157 · laboratório · app.js</span></summary><p><a href="laboratorios/13-aria/app.js">Abrir ficheiro original: app.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C13.04"><code>const botao = document.querySelector(&quot;#expansor&quot;);
+const painel = document.querySelector(&quot;#resposta&quot;);
+const estado = document.querySelector(&quot;#estado&quot;);
+botao.hidden = false;
+botao.addEventListener(&quot;click&quot;, () =&gt; {
+  const abrir = painel.hidden;
+  painel.hidden = !abrir;
+  botao.setAttribute(&quot;aria-expanded&quot;, String(abrir));
+  estado.textContent = abrir ? &quot;Informação disponível.&quot; : &quot;&quot;;
+});</code></pre></details><details><summary><code>C13.05</code> <span>p. 158 · excerto (consultar contexto) · C13.05.html</span></summary><p><a href="exemplos/capitulo-13/C13.05.html">Abrir ficheiro original: C13.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C13.05"><code>&lt;!-- Antipadrão: declara um papel, mas não implementa uma ação. --&gt;
+&lt;div role=&quot;button&quot; tabindex=&quot;0&quot;&gt;Consultar&lt;/div&gt;
+
+&lt;!-- Alternativa nativa, quando a intenção é uma ação. --&gt;
+&lt;button type=&quot;button&quot;&gt;Consultar&lt;/button&gt;</code></pre></details><details><summary><code>C13.06</code> <span>p. 159 · excerto (consultar contexto) · C13.06.html</span></summary><p><a href="exemplos/capitulo-13/C13.06.html">Abrir ficheiro original: C13.06.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C13.06"><code>&lt;p role=&quot;status&quot; id=&quot;resultado&quot;&gt;&lt;/p&gt;
+&lt;button type=&quot;button&quot; id=&quot;atualizar&quot;&gt;Atualizar pesquisa&lt;/button&gt;</code></pre></details><details><summary><code>C13.07</code> <span>p. 160 · excerto (consultar contexto) · C13.07.js</span></summary><p><a href="exemplos/capitulo-13/C13.07.js">Abrir ficheiro original: C13.07.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C13.07"><code>const resultado = document.getElementById(&quot;resultado&quot;);
+document.getElementById(&quot;atualizar&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  resultado.textContent = &quot;Pesquisa concluída: 3 resultados.&quot;;
+});</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-14"><h2>Capítulo 14 — SEO técnico e descoberta de conteúdos</h2><p class="meta">PDF: p. 163 · 5 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/14-seo/index.html">Horários e acesso | Biblioteca Horizonte</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C14.01</code> <span>p. 166 · excerto (consultar contexto) · C14.01.txt</span></summary><p><a href="exemplos/capitulo-14/C14.01.txt">Abrir ficheiro original: C14.01.txt</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C14.01"><code># robots.txt de uma demonstração pública
+User-agent: *
+Disallow: /rascunhos/
+Sitemap: https://biblioteca.example/sitemap.xml</code></pre></details><details><summary><code>C14.02</code> <span>p. 168 · laboratório · index.html</span></summary><p><a href="laboratorios/14-seo/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C14.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Horários e acesso | Biblioteca Horizonte&lt;/title&gt;
+  &lt;meta name=&quot;description&quot;
+        content=&quot;Consulte os horários e as condições de acesso.&quot;&gt;
+  &lt;link rel=&quot;canonical&quot; href=&quot;https://biblioteca.example/&quot;&gt;
+  &lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Horários e acesso&lt;/h1&gt;
+  &lt;nav aria-label=&quot;Nesta página&quot;&gt;&lt;a href=&quot;#acesso&quot;&gt;Acesso&lt;/a&gt;&lt;/nav&gt;
+  &lt;main&gt;
+    &lt;p&gt;Segunda a sexta, das 9h às 18h.&lt;/p&gt;
+    &lt;h2 id=&quot;acesso&quot;&gt;Condições de acesso&lt;/h2&gt;
+    &lt;p&gt;Entrada gratuita. Projeto fictício, não um serviço real.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C14.03</code> <span>p. 168 · laboratório · sitemap.xml</span></summary><p><a href="laboratorios/14-seo/sitemap.xml">Abrir ficheiro original: sitemap.xml</a> <span class="meta">— xml</span></p><pre tabindex="0" aria-label="Código C14.03"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://biblioteca.example/&lt;/loc&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre></details><details><summary><code>C14.04</code> <span>p. 169 · excerto (consultar contexto) · C14.04.xml</span></summary><p><a href="exemplos/capitulo-14/C14.04.xml">Abrir ficheiro original: C14.04.xml</a> <span class="meta">— xml</span></p><pre tabindex="0" aria-label="Código C14.04"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://biblioteca.example/&lt;/loc&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://biblioteca.example/catalogo/&lt;/loc&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre></details><details><summary><code>C14.05</code> <span>p. 170 · excerto (consultar contexto) · C14.05.html</span></summary><p><a href="exemplos/capitulo-14/C14.05.html">Abrir ficheiro original: C14.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C14.05"><code>&lt;link rel=&quot;canonical&quot;
+      href=&quot;https://biblioteca.example/noticias/ferias&quot;&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-15"><h2>Capítulo 15 — Metadados, Social Media e Web Semântica</h2><p class="meta">PDF: p. 174 · 6 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/15-metadados/index.html">Nova sala de leitura | Horizonte</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C15.01</code> <span>p. 175 · excerto (consultar contexto) · C15.01.html</span></summary><p><a href="exemplos/capitulo-15/C15.01.html">Abrir ficheiro original: C15.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C15.01"><code>&lt;meta property=&quot;og:title&quot; content=&quot;Nova sala de leitura&quot;&gt;
+&lt;meta property=&quot;og:type&quot; content=&quot;article&quot;&gt;
+&lt;meta property=&quot;og:url&quot; content=&quot;https://biblioteca.example/noticia&quot;&gt;
+&lt;meta property=&quot;og:image&quot; content=&quot;https://biblioteca.example/sala.png&quot;&gt;
+&lt;meta property=&quot;og:image:alt&quot; content=&quot;Esquema da sala de leitura&quot;&gt;
+&lt;meta property=&quot;og:description&quot; content=&quot;Conheça o novo espaço de estudo.&quot;&gt;
+&lt;meta property=&quot;og:locale&quot; content=&quot;pt_PT&quot;&gt;</code></pre></details><details><summary><code>C15.02</code> <span>p. 177 · excerto (consultar contexto) · C15.02.html</span></summary><p><a href="exemplos/capitulo-15/C15.02.html">Abrir ficheiro original: C15.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C15.02"><code>&lt;article itemscope itemtype=&quot;https://schema.org/Article&quot;&gt;
+  &lt;h1 itemprop=&quot;headline&quot;&gt;Nova sala de leitura&lt;/h1&gt;
+  &lt;time itemprop=&quot;datePublished&quot; datetime=&quot;2026-12-27&quot;&gt;
+    27 de dezembro de 2026
+  &lt;/time&gt;
+  &lt;p itemprop=&quot;description&quot;&gt;A biblioteca abriu uma sala de estudo.&lt;/p&gt;
+&lt;/article&gt;</code></pre></details><details><summary><code>C15.03</code> <span>p. 178 · laboratório · index.html</span></summary><p><a href="laboratorios/15-metadados/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C15.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Nova sala de leitura | Horizonte&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Demonstração de uma notícia.&quot;&gt;
+  &lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+  &lt;link rel=&quot;icon&quot; href=&quot;icon.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#e34f26&quot;&gt;
+  &lt;meta property=&quot;og:title&quot; content=&quot;Nova sala de leitura&quot;&gt;
+  &lt;meta property=&quot;og:type&quot; content=&quot;article&quot;&gt;
+  &lt;meta property=&quot;og:url&quot; content=&quot;https://biblioteca.example/noticia&quot;&gt;
+  &lt;meta property=&quot;og:image&quot; content=&quot;https://biblioteca.example/sala.png&quot;&gt;
+  &lt;meta property=&quot;og:description&quot; content=&quot;Demonstração de uma notícia.&quot;&gt;
+  &lt;script type=&quot;application/ld+json&quot;&gt;
+  {
+    &quot;@context&quot;: &quot;https://schema.org&quot;,
+    &quot;@type&quot;: &quot;Article&quot;,
+    &quot;headline&quot;: &quot;Nova sala de leitura&quot;,
+    &quot;datePublished&quot;: &quot;2026-12-27&quot;,
+    &quot;description&quot;: &quot;Demonstração de uma notícia.&quot;
+  }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;&lt;article&gt;
+    &lt;h1&gt;Nova sala de leitura&lt;/h1&gt;
+    &lt;p&gt;&lt;time datetime=&quot;2026-12-27&quot;&gt;27 de dezembro de 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;p&gt;Demonstração de uma notícia.&lt;/p&gt;
+    &lt;p&gt;Conteúdo fictício para aprendizagem.&lt;/p&gt;
+  &lt;/article&gt;&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C15.04</code> <span>p. 179 · laboratório · icon.svg</span></summary><p><a href="laboratorios/15-metadados/icon.svg">Abrir ficheiro original: icon.svg</a> <span class="meta">— xml</span></p><pre tabindex="0" aria-label="Código C15.04"><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot;&gt;
+  &lt;rect width=&quot;64&quot; height=&quot;64&quot; rx=&quot;8&quot; fill=&quot;#e34f26&quot;/&gt;
+  &lt;path d=&quot;M18 15h28v34H18z&quot; fill=&quot;#fff&quot;/&gt;
+  &lt;path d=&quot;M24 24h16M24 32h16M24 40h10&quot;
+        stroke=&quot;#24292d&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;/svg&gt;</code></pre></details><details><summary><code>C15.05</code> <span>p. 180 · excerto (consultar contexto) · C15.05.html</span></summary><p><a href="exemplos/capitulo-15/C15.05.html">Abrir ficheiro original: C15.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C15.05"><code>&lt;title&gt;Oficinas de janeiro | Biblioteca Horizonte&lt;/title&gt;
+&lt;meta name=&quot;description&quot;
+      content=&quot;Datas e inscrições nas oficinas de janeiro.&quot;&gt;
+&lt;meta property=&quot;og:title&quot; content=&quot;Oficinas de janeiro&quot;&gt;
+&lt;meta property=&quot;og:description&quot;
+      content=&quot;Descubra as próximas atividades da biblioteca.&quot;&gt;
+&lt;meta property=&quot;og:type&quot; content=&quot;article&quot;&gt;
+&lt;meta property=&quot;og:url&quot;
+      content=&quot;https://biblioteca.example/noticias/oficinas&quot;&gt;
+&lt;meta property=&quot;og:image&quot;
+      content=&quot;https://biblioteca.example/imagens/oficinas.jpg&quot;&gt;
+&lt;meta property=&quot;og:image:alt&quot;
+      content=&quot;Sala preparada para uma oficina de leitura&quot;&gt;</code></pre></details><details><summary><code>C15.06</code> <span>p. 181 · excerto (consultar contexto) · C15.06.json</span></summary><p><a href="exemplos/capitulo-15/C15.06.json">Abrir ficheiro original: C15.06.json</a> <span class="meta">— json</span></p><pre tabindex="0" aria-label="Código C15.06"><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Library&quot;,
+  &quot;name&quot;: &quot;Biblioteca Horizonte&quot;,
+  &quot;url&quot;: &quot;https://biblioteca.example/&quot;,
+  &quot;description&quot;: &quot;Biblioteca fictícia de aprendizagem.&quot;
+}</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-16"><h2>Capítulo 16 — Web Performance e otimização</h2><p class="meta">PDF: p. 185 · 5 blocos de código</p><h3>Laboratórios</h3><p>Utilize HTTP local para comparar antes.html e depois.html em DevTools.</p><ul class="labs"><li><a href="laboratorios/16-performance/antes.html">Antes: imagem</a> <span class="filename">antes.html</span></li><li><a href="laboratorios/16-performance/depois.html">Depois: imagem</a> <span class="filename">depois.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C16.01</code> <span>p. 187 · excerto (consultar contexto) · C16.01.html</span></summary><p><a href="exemplos/capitulo-16/C16.01.html">Abrir ficheiro original: C16.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C16.01"><code>&lt;link rel=&quot;preload&quot; href=&quot;capa.webp&quot; as=&quot;image&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;principal.css&quot;&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre></details><details><summary><code>C16.02</code> <span>p. 190 · laboratório · antes.html</span></summary><p><a href="laboratorios/16-performance/antes.html">Abrir ficheiro original: antes.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C16.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Antes: imagem&lt;/title&gt;
+&lt;style&gt;img { max-width: 100%; height: auto; }&lt;/style&gt;
+&lt;h1&gt;Sala de leitura&lt;/h1&gt;
+&lt;img src=&quot;sala-960.png&quot; alt=&quot;Diagrama com três mesas&quot;&gt;
+&lt;p&gt;Horário: 9h–18h.&lt;/p&gt;</code></pre></details><details><summary><code>C16.03</code> <span>p. 191 · laboratório · depois.html</span></summary><p><a href="laboratorios/16-performance/depois.html">Abrir ficheiro original: depois.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C16.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Depois: imagem&lt;/title&gt;
+&lt;style&gt;img { max-width: 100%; height: auto; }&lt;/style&gt;
+&lt;h1&gt;Sala de leitura&lt;/h1&gt;
+&lt;img src=&quot;sala-480.png&quot;
+     srcset=&quot;sala-480.png 480w, sala-960.png 960w&quot;
+     sizes=&quot;100vw&quot; width=&quot;960&quot; height=&quot;540&quot;
+     alt=&quot;Diagrama com três mesas&quot;&gt;
+&lt;p&gt;Horário: 9h–18h.&lt;/p&gt;</code></pre></details><details><summary><code>C16.04</code> <span>p. 193 · excerto (consultar contexto) · C16.04.html</span></summary><p><a href="exemplos/capitulo-16/C16.04.html">Abrir ficheiro original: C16.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C16.04"><code>&lt;img src=&quot;sala-960.png&quot;
+     width=&quot;960&quot; height=&quot;540&quot;
+     fetchpriority=&quot;high&quot;
+     alt=&quot;Planta ilustrada da sala de leitura&quot;&gt;</code></pre></details><details><summary><code>C16.05</code> <span>p. 195 · excerto (consultar contexto) · C16.05.js</span></summary><p><a href="exemplos/capitulo-16/C16.05.js">Abrir ficheiro original: C16.05.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C16.05"><code>for (const recurso of performance.getEntriesByType(&quot;resource&quot;)) {
+  console.log(recurso.name, recurso.duration, recurso.transferSize);
+}</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-17"><h2>Capítulo 17 — Segurança e privacidade na camada Web</h2><p class="meta">PDF: p. 198 · 7 blocos de código</p><h3>Laboratórios</h3><p>HTTP local é opcional para a análise de origem e cabeçalhos; siga o livro.</p><ul class="labs"><li><a href="laboratorios/17-seguranca/index.html">Pré-visualização segura</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C17.01</code> <span>p. 202 · excerto (consultar contexto) · C17.01.http</span></summary><p><a href="exemplos/capitulo-17/C17.01.http">Abrir ficheiro original: C17.01.http</a> <span class="meta">— http</span></p><pre tabindex="0" aria-label="Código C17.01"><code>Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27;;
+ img-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;</code></pre></details><details><summary><code>C17.02</code> <span>p. 203 · excerto (consultar contexto) · C17.02.html</span></summary><p><a href="exemplos/capitulo-17/C17.02.html">Abrir ficheiro original: C17.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C17.02"><code>&lt;!-- Estrutura ilustrativa: calcular o hash real antes de usar --&gt;
+&lt;script src=&quot;https://cdn.example/biblioteca.js&quot;
+        integrity=&quot;sha384-HASH_REAL_DO_FICHEIRO&quot;
+        crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;</code></pre></details><details><summary><code>C17.03</code> <span>p. 204 · laboratório · index.html</span></summary><p><a href="laboratorios/17-seguranca/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C17.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta http-equiv=&quot;Content-Security-Policy&quot;
+        content=&quot;default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;;
+                 base-uri &#x27;self&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Pré-visualização segura&lt;/title&gt;
+  &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Pré-visualizar texto&lt;/h1&gt;
+  &lt;label for=&quot;texto&quot;&gt;Texto de demonstração&lt;/label&gt;
+  &lt;input id=&quot;texto&quot; maxlength=&quot;160&quot; value=&quot;&amp;lt;em&amp;gt;Exemplo&amp;lt;/em&amp;gt;&quot;&gt;
+  &lt;p&gt;&lt;button id=&quot;ver&quot; type=&quot;button&quot;&gt;Pré-visualizar&lt;/button&gt;&lt;/p&gt;
+  &lt;p id=&quot;resultado&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C17.04</code> <span>p. 204 · laboratório · app.js</span></summary><p><a href="laboratorios/17-seguranca/app.js">Abrir ficheiro original: app.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C17.04"><code>const campo = document.querySelector(&quot;#texto&quot;);
+const resultado = document.querySelector(&quot;#resultado&quot;);
+document.querySelector(&quot;#ver&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  resultado.textContent = campo.value;
+});</code></pre></details><details><summary><code>C17.05</code> <span>p. 205 · excerto (consultar contexto) · C17.05.js</span></summary><p><a href="exemplos/capitulo-17/C17.05.js">Abrir ficheiro original: C17.05.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C17.05"><code>// Conteúdo apresentado como texto.
+const titulo = document.createElement(&quot;h2&quot;);
+titulo.textContent = &quot;História &amp; tecnologia&quot;;
+document.querySelector(&quot;main&quot;)?.append(titulo);</code></pre></details><details><summary><code>C17.06</code> <span>p. 206 · excerto (consultar contexto) · C17.06.http</span></summary><p><a href="exemplos/capitulo-17/C17.06.http">Abrir ficheiro original: C17.06.http</a> <span class="meta">— http</span></p><pre tabindex="0" aria-label="Código C17.06"><code>Content-Security-Policy: default-src &#x27;self&#x27;; object-src &#x27;none&#x27;;
+  base-uri &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;</code></pre></details><details><summary><code>C17.07</code> <span>p. 207 · excerto (consultar contexto) · C17.07.html</span></summary><p><a href="exemplos/capitulo-17/C17.07.html">Abrir ficheiro original: C17.07.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C17.07"><code>&lt;a href=&quot;https://example.invalid/recurso&quot;
+   target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+  Consultar recurso externo
+&lt;/a&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-18"><h2>Capítulo 18 — Reutilização, templates e componentes</h2><p class="meta">PDF: p. 210 · 10 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/18-templates/componente.html">Componente de disponibilidade</a> <span class="filename">componente.html</span></li><li><a href="laboratorios/18-templates/index.html">Catálogo reutilizável</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C18.01</code> <span>p. 212 · excerto (consultar contexto) · C18.01.json</span></summary><p><a href="exemplos/capitulo-18/C18.01.json">Abrir ficheiro original: C18.01.json</a> <span class="meta">— json</span></p><pre tabindex="0" aria-label="Código C18.01"><code>{
+  &quot;Região de conteúdo&quot;: {
+    &quot;prefix&quot;: &quot;mainsec&quot;,
+    &quot;body&quot;: [
+      &quot;&lt;main id=\&quot;principal\&quot;&gt;&quot;,
+      &quot;  &lt;h1&gt;${1:Título}&lt;/h1&gt;&quot;,
+      &quot;  &lt;p&gt;${2:Conteúdo}&lt;/p&gt;&quot;,
+      &quot;&lt;/main&gt;&quot;
+    ],
+    &quot;description&quot;: &quot;Estrutura semântica a personalizar&quot;
+  }
+}</code></pre></details><details><summary><code>C18.02</code> <span>p. 213 · excerto (consultar contexto) · C18.02.html</span></summary><p><a href="exemplos/capitulo-18/C18.02.html">Abrir ficheiro original: C18.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C18.02"><code>&lt;template id=&quot;cartao&quot;&gt;
+  &lt;article&gt;
+    &lt;h2 class=&quot;titulo&quot;&gt;&lt;/h2&gt;
+    &lt;p class=&quot;resumo&quot;&gt;&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/template&gt;</code></pre></details><details><summary><code>C18.03</code> <span>p. 213 · excerto (consultar contexto) · C18.03.js</span></summary><p><a href="exemplos/capitulo-18/C18.03.js">Abrir ficheiro original: C18.03.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C18.03"><code>const modelo = document.querySelector(&quot;#cartao&quot;);
+const copia = modelo.content.cloneNode(true);
+copia.querySelector(&quot;.titulo&quot;).textContent = &quot;HTML&quot;;
+copia.querySelector(&quot;.resumo&quot;).textContent = &quot;Semântica e prática.&quot;;
+document.querySelector(&quot;#catalogo&quot;).append(copia);</code></pre></details><details><summary><code>C18.04</code> <span>p. 215 · excerto (consultar contexto) · C18.04.js</span></summary><p><a href="exemplos/capitulo-18/C18.04.js">Abrir ficheiro original: C18.04.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C18.04"><code>class BtbNota extends HTMLElement {
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    const raiz = this.attachShadow({ mode: &quot;open&quot; });
+    const caixa = document.createElement(&quot;aside&quot;);
+    const slot = document.createElement(&quot;slot&quot;);
+    caixa.append(slot);
+    raiz.append(caixa);
+  }
+}
+customElements.define(&quot;btb-nota&quot;, BtbNota);</code></pre></details><details><summary><code>C18.05</code> <span>p. 216 · laboratório · index.html</span></summary><p><a href="laboratorios/18-templates/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C18.05"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Catálogo reutilizável&lt;/title&gt;
+&lt;main id=&quot;catalogo&quot;&gt;
+  &lt;h1&gt;Catálogo&lt;/h1&gt;
+  &lt;article&gt;&lt;h2&gt;Fundamentos da Web&lt;/h2&gt;&lt;p&gt;Introdução.&lt;/p&gt;&lt;/article&gt;
+&lt;/main&gt;
+&lt;template id=&quot;cartao&quot;&gt;
+  &lt;article&gt;
+    &lt;h2 class=&quot;titulo&quot;&gt;&lt;/h2&gt;
+    &lt;p class=&quot;resumo&quot;&gt;&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/template&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre></details><details><summary><code>C18.06</code> <span>p. 217 · laboratório · app.js</span></summary><p><a href="laboratorios/18-templates/app.js">Abrir ficheiro original: app.js</a> <span class="meta">— javascript</span></p><pre tabindex="0" aria-label="Código C18.06"><code>const livros = [
+  { titulo: &quot;HTML&quot;, resumo: &quot;Estrutura e semântica.&quot; },
+  { titulo: &quot;HTTP&quot;, resumo: &quot;Comunicação entre sistemas.&quot; }
+];
+const modelo = document.querySelector(&quot;#cartao&quot;);
+const catalogo = document.querySelector(&quot;#catalogo&quot;);
+for (const livro of livros) {
+  const copia = modelo.content.cloneNode(true);
+  copia.querySelector(&quot;.titulo&quot;).textContent = livro.titulo;
+  copia.querySelector(&quot;.resumo&quot;).textContent = livro.resumo;
+  catalogo.append(copia);
+}</code></pre></details><details><summary><code>C18.07</code> <span>p. 218 · excerto (consultar contexto) · C18.07.html</span></summary><p><a href="exemplos/capitulo-18/C18.07.html">Abrir ficheiro original: C18.07.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C18.07"><code>&lt;template id=&quot;cartao&quot;&gt;
+  &lt;article&gt;
+    &lt;h2&gt;&lt;/h2&gt;
+    &lt;p&gt;&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/template&gt;
+&lt;section id=&quot;catalogo&quot; aria-label=&quot;Catálogo&quot;&gt;&lt;/section&gt;</code></pre></details><details><summary><code>C18.08</code> <span>p. 218 · excerto (consultar contexto) · C18.08.js</span></summary><p><a href="exemplos/capitulo-18/C18.08.js">Abrir ficheiro original: C18.08.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C18.08"><code>const modelo = document.getElementById(&quot;cartao&quot;);
+const cartao = modelo.content.cloneNode(true);
+cartao.querySelector(&quot;h2&quot;).textContent = &quot;História da Web&quot;;
+cartao.querySelector(&quot;p&quot;).textContent = &quot;Disponível para consulta.&quot;;
+document.getElementById(&quot;catalogo&quot;).append(cartao);</code></pre></details><details><summary><code>C18.09</code> <span>p. 219 · laboratório · componente.html</span></summary><p><a href="laboratorios/18-templates/componente.html">Abrir ficheiro original: componente.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C18.09"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Componente de disponibilidade&lt;/title&gt;
+  &lt;script src=&quot;componente.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Catálogo&lt;/h1&gt;
+    &lt;estado-livro&gt;Disponível para consulta&lt;/estado-livro&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C18.10</code> <span>p. 219 · laboratório · componente.js</span></summary><p><a href="laboratorios/18-templates/componente.js">Abrir ficheiro original: componente.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C18.10"><code>class EstadoLivro extends HTMLElement {
+  constructor() {
+    super();
+    const raiz = this.attachShadow({ mode: &quot;open&quot; });
+    const caixa = document.createElement(&quot;p&quot;);
+    const slot = document.createElement(&quot;slot&quot;);
+    caixa.append(slot);
+    raiz.append(caixa);
+  }
+}
+customElements.define(&quot;estado-livro&quot;, EstadoLivro);</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-19"><h2>Capítulo 19 — Qualidade, compatibilidade e workflow profissional</h2><p class="meta">PDF: p. 223 · 8 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/19-qualidade/index.html">Projeto de revisão</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C19.01</code> <span>p. 224 · excerto (consultar contexto) · C19.01.html</span></summary><p><a href="exemplos/capitulo-19/C19.01.html">Abrir ficheiro original: C19.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C19.01"><code>&lt;p&gt;Leitor: &lt;bdi dir=&quot;auto&quot;&gt;&amp;#x0644;&amp;#x064A;&amp;#x0644;&amp;#x0649;&lt;/bdi&gt; — 3 livros&lt;/p&gt;
+&lt;p&gt;&lt;time datetime=&quot;2026-12-27&quot;&gt;27 de dezembro de 2026&lt;/time&gt;&lt;/p&gt;</code></pre></details><details><summary><code>C19.02</code> <span>p. 226 · excerto (consultar contexto) · C19.02.sh</span></summary><p><a href="exemplos/capitulo-19/C19.02.sh">Abrir ficheiro original: C19.02.sh</a> <span class="meta">— bash</span></p><pre tabindex="0" aria-label="Código C19.02"><code>git init
+git add index.html README.md
+git commit -m &quot;Cria estrutura semantica inicial&quot;
+git switch -c melhoria-navegacao
+# Editar os ficheiros e verificar as alteracoes
+git diff
+git add index.html
+git commit -m &quot;Melhora os nomes das ligacoes&quot;</code></pre></details><details><summary><code>C19.03</code> <span>p. 228 · laboratório · index.html</span></summary><p><a href="laboratorios/19-qualidade/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C19.03"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Projeto de revisão&lt;/title&gt;
+&lt;h1&gt;Revisão HTML&lt;/h1&gt;
+&lt;p&gt;&lt;a href=&quot;#detalhes&quot;&gt;Consultar detalhes do projeto&lt;/a&gt;&lt;/p&gt;
+&lt;main&gt;
+  &lt;h2 id=&quot;detalhes&quot;&gt;Detalhes&lt;/h2&gt;
+  &lt;p&gt;Exemplo de treino para validação e controlo de versões.&lt;/p&gt;
+&lt;/main&gt;</code></pre></details><details><summary><code>C19.04</code> <span>p. 228 · laboratório · README.md</span></summary><p><a href="laboratorios/19-qualidade/README.md">Abrir ficheiro original: README.md</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C19.04"><code># Projeto de revisão
+Exemplo local, estático, sem recolha de dados.
+## Executar
+Abra index.html ou sirva a pasta localmente.
+## Testar
+Validar HTML, experimentar teclado e zoom.
+## Limitações
+Não é um serviço de produção.</code></pre></details><details><summary><code>C19.05</code> <span>p. 228 · excerto (consultar contexto) · C19.05.sh</span></summary><p><a href="exemplos/capitulo-19/C19.05.sh">Abrir ficheiro original: C19.05.sh</a> <span class="meta">— bash</span></p><pre tabindex="0" aria-label="Código C19.05"><code># Após obter uma distribuição atual e verificada do checker:
+java -jar /caminho/para/vnu.jar index.html</code></pre></details><details><summary><code>C19.06</code> <span>p. 230 · excerto (consultar contexto) · C19.06.sh</span></summary><p><a href="exemplos/capitulo-19/C19.06.sh">Abrir ficheiro original: C19.06.sh</a> <span class="meta">— bash</span></p><pre tabindex="0" aria-label="Código C19.06"><code>git switch -c correcao/rotulos-formulario
+git status
+git diff
+git add index.html
+git commit -m &quot;Corrige etiquetas do formulário&quot;</code></pre></details><details><summary><code>C19.07</code> <span>p. 230 · excerto (consultar contexto) · C19.07.txt</span></summary><p><a href="exemplos/capitulo-19/C19.07.txt">Abrir ficheiro original: C19.07.txt</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C19.07"><code>beyond-the-basics/
+  README.md
+  html-avancado/
+    README.md
+    v1.3/
+      README.md
+      COMECE-AQUI.html
+      INDICE.md
+      laboratorios/
+      exemplos/
+      documentacao/</code></pre></details><details><summary><code>C19.08</code> <span>p. 231 · excerto (consultar contexto) · C19.08.sh</span></summary><p><a href="exemplos/capitulo-19/C19.08.sh">Abrir ficheiro original: C19.08.sh</a> <span class="meta">— bash</span></p><pre tabindex="0" aria-label="Código C19.08"><code>git tag -a html-avancado-v1.3 -m &quot;HTML Avançado v1.3&quot;
+git push origin html-avancado-v1.3</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-20"><h2>Capítulo 20 — Projeto integrador: do código à publicação</h2><p class="meta">PDF: p. 234 · 2 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/20-projeto/catalogo.html">Catálogo | Biblioteca Horizonte</a> <span class="filename">catalogo.html</span></li><li><a href="laboratorios/20-projeto/contacto.html">Contacto | Biblioteca Horizonte</a> <span class="filename">contacto.html</span></li><li><a href="laboratorios/20-projeto/index.html">Biblioteca Horizonte | Horários e serviços</a> <span class="filename">index.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C20.01</code> <span>p. 237 · laboratório · index.html</span></summary><p><a href="laboratorios/20-projeto/index.html">Abrir ficheiro original: index.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C20.01"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+  &lt;title&gt;Biblioteca Horizonte | Horários e serviços&lt;/title&gt;
+  &lt;meta name=&quot;description&quot;
+        content=&quot;Projeto de demonstração: horários e serviços da biblioteca.&quot;&gt;
+  &lt;link rel=&quot;icon&quot; href=&quot;icon.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class=&quot;skip&quot; href=&quot;#principal&quot;&gt;Saltar para o conteúdo&lt;/a&gt;
+  &lt;header&gt;
+    &lt;p class=&quot;marca&quot;&gt;Biblioteca Horizonte&lt;/p&gt;
+    &lt;nav aria-label=&quot;Principal&quot;&gt;
+      &lt;a aria-current=&quot;page&quot; href=&quot;index.html&quot;&gt;Início&lt;/a&gt;
+      &lt;a href=&quot;catalogo.html&quot;&gt;Catálogo&lt;/a&gt;
+      &lt;a href=&quot;contacto.html&quot;&gt;Contacto&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main id=&quot;principal&quot; tabindex=&quot;-1&quot;&gt;
+    &lt;h1&gt;Um espaço para aprender&lt;/h1&gt;
+    &lt;p&gt;Projeto pedagógico fictício de uma biblioteca.&lt;/p&gt;
+    &lt;figure&gt;
+      &lt;img src=&quot;sala-480.png&quot;
+           srcset=&quot;sala-480.png 480w, sala-960.png 960w&quot;
+           sizes=&quot;(max-width: 780px) 100vw, 720px&quot;
+           width=&quot;960&quot; height=&quot;540&quot;
+           alt=&quot;Diagrama de uma sala com três mesas&quot;&gt;
+      &lt;figcaption&gt;Esquema ilustrativo da sala de leitura.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Horários&lt;/h2&gt;
+      &lt;p&gt;Segunda a sexta, das 9h às 18h.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Serviços&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;catalogo.html&quot;&gt;Consultar catálogo&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;contacto.html&quot;&gt;Experimentar contacto&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;Projeto fictício, sem serviço de reservas real.&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C20.02</code> <span>p. 243 · excerto (consultar contexto) · C20.02.txt</span></summary><p><a href="exemplos/capitulo-20/C20.02.txt">Abrir ficheiro original: C20.02.txt</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C20.02"><code>Decisão: disponibilizar o catálogo como HTML.
+Contexto: conteúdo pequeno, consulta e leitura prioritárias.
+Alternativas: renderização integral no cliente.
+Consequência: manutenção da fonte e teste de ligações.
+Verificação: navegação sem JavaScript e leitura do conteúdo.</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-21"><h2>Caderno de casos profissionais</h2><p class="meta">PDF: p. 246 · 26 blocos de código</p><h3>Laboratórios</h3><p>Abra diretamente no navegador para começar.</p><ul class="labs"><li><a href="laboratorios/21-casos/formulario.html">Validação de inscrição fictícia</a> <span class="filename">formulario.html</span></li><li><a href="laboratorios/21-casos/relatorio.html">Relatório de empréstimos</a> <span class="filename">relatorio.html</span></li></ul><h3>Código do livro</h3><details><summary><code>C21.01</code> <span>p. 247 · excerto (consultar contexto) · C21.01.html</span></summary><p><a href="exemplos/capitulo-21/C21.01.html">Abrir ficheiro original: C21.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.01"><code>&lt;!-- Estrutura problemática, excerto para análise. --&gt;
+&lt;div class=&quot;titulo&quot;&gt;Notícias&lt;/div&gt;
+&lt;div class=&quot;nav&quot;&gt;
+  &lt;div onclick=&quot;location.href=&#x27;horarios.html&#x27;&quot;&gt;Horários&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;artigo&quot;&gt;
+  &lt;div class=&quot;titulo-noticia&quot;&gt;Novos horários&lt;/div&gt;
+  &lt;div&gt;A biblioteca terá um novo horário em janeiro.&lt;/div&gt;
+&lt;/div&gt;</code></pre></details><details><summary><code>C21.02</code> <span>p. 248 · excerto (consultar contexto) · C21.02.html</span></summary><p><a href="exemplos/capitulo-21/C21.02.html">Abrir ficheiro original: C21.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.02"><code>&lt;header&gt;
+  &lt;h1&gt;Notícias&lt;/h1&gt;
+  &lt;nav aria-label=&quot;Principal&quot;&gt;
+    &lt;a href=&quot;horarios.html&quot;&gt;Horários&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Novos horários&lt;/h2&gt;
+    &lt;p&gt;A biblioteca terá um novo horário em janeiro.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre></details><details><summary><code>C21.03</code> <span>p. 249 · excerto (consultar contexto) · C21.03.txt</span></summary><p><a href="exemplos/capitulo-21/C21.03.txt">Abrir ficheiro original: C21.03.txt</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C21.03"><code>biblioteca/
+  index.html
+  paginas/
+    catalogo.html
+  assets/
+    style.css
+    capa.png</code></pre></details><details><summary><code>C21.04</code> <span>p. 250 · excerto (consultar contexto) · C21.04.html</span></summary><p><a href="exemplos/capitulo-21/C21.04.html">Abrir ficheiro original: C21.04.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.04"><code>&lt;!-- Documento: index.html --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/style.css&quot;&gt;
+&lt;a href=&quot;paginas/catalogo.html&quot;&gt;Catálogo&lt;/a&gt;</code></pre></details><details><summary><code>C21.05</code> <span>p. 250 · excerto (consultar contexto) · C21.05.html</span></summary><p><a href="exemplos/capitulo-21/C21.05.html">Abrir ficheiro original: C21.05.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.05"><code>&lt;!-- Documento: paginas/catalogo.html --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../assets/style.css&quot;&gt;
+&lt;a href=&quot;../index.html&quot;&gt;Voltar ao início&lt;/a&gt;</code></pre></details><details><summary><code>C21.06</code> <span>p. 250 · excerto (consultar contexto) · C21.06.js</span></summary><p><a href="exemplos/capitulo-21/C21.06.js">Abrir ficheiro original: C21.06.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C21.06"><code>const folha = document.querySelector(&#x27;link[rel=&quot;stylesheet&quot;]&#x27;);
+console.log(folha?.getAttribute(&quot;href&quot;));
+console.log(folha?.href);
+console.log(document.baseURI);</code></pre></details><details><summary><code>C21.07</code> <span>p. 252 · excerto (consultar contexto) · C21.07.html</span></summary><p><a href="exemplos/capitulo-21/C21.07.html">Abrir ficheiro original: C21.07.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.07"><code>&lt;label for=&quot;nome&quot;&gt;Nome&lt;/label&gt;
+&lt;input id=&quot;nome&quot; name=&quot;nome&quot; autocomplete=&quot;name&quot;
+       required maxlength=&quot;120&quot;&gt;
+&lt;label for=&quot;telefone&quot;&gt;Telefone (opcional)&lt;/label&gt;
+&lt;input id=&quot;telefone&quot; name=&quot;telefone&quot; type=&quot;tel&quot;
+       autocomplete=&quot;tel&quot; aria-describedby=&quot;tel-ajuda&quot;&gt;
+&lt;p id=&quot;tel-ajuda&quot;&gt;Inclua o indicativo do país, se necessário.&lt;/p&gt;</code></pre></details><details><summary><code>C21.08</code> <span>p. 253 · excerto (consultar contexto) · C21.08.html</span></summary><p><a href="exemplos/capitulo-21/C21.08.html">Abrir ficheiro original: C21.08.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.08"><code>&lt;!-- Excerto de resposta com erro devolvido pelo servidor. --&gt;
+&lt;p id=&quot;erro-oficina&quot;&gt;Esta oficina ficou sem vagas.
+  Escolha uma das alternativas disponíveis.&lt;/p&gt;
+&lt;label for=&quot;oficina&quot;&gt;Oficina&lt;/label&gt;
+&lt;select id=&quot;oficina&quot; name=&quot;oficina&quot;
+        aria-invalid=&quot;true&quot; aria-describedby=&quot;erro-oficina&quot; required&gt;
+  &lt;option value=&quot;&quot;&gt;Escolher&lt;/option&gt;
+  &lt;option value=&quot;introducao&quot;&gt;Introdução à Web&lt;/option&gt;
+  &lt;option value=&quot;leitura&quot;&gt;Leitura digital&lt;/option&gt;
+&lt;/select&gt;</code></pre></details><details><summary><code>C21.09</code> <span>p. 253 · laboratório · formulario.html</span></summary><p><a href="laboratorios/21-casos/formulario.html">Abrir ficheiro original: formulario.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.09"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Validação de inscrição fictícia&lt;/title&gt;
+  &lt;script src=&quot;formulario.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Inscrição de demonstração&lt;/h1&gt;
+    &lt;p&gt;Não é necessário introduzir dados pessoais.&lt;/p&gt;
+    &lt;noscript&gt;&lt;p&gt;Ative JavaScript para executar a simulação.&lt;/p&gt;&lt;/noscript&gt;
+    &lt;form id=&quot;inscricao&quot; hidden&gt;
+      &lt;label for=&quot;oficina&quot;&gt;Oficina&lt;/label&gt;
+      &lt;select id=&quot;oficina&quot; name=&quot;oficina&quot; required
+              aria-describedby=&quot;mensagem&quot;&gt;
+        &lt;option value=&quot;&quot;&gt;Escolher&lt;/option&gt;
+        &lt;option value=&quot;web&quot;&gt;Fundamentos da Web&lt;/option&gt;
+        &lt;option value=&quot;leitura&quot;&gt;Leitura digital&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;button type=&quot;submit&quot;&gt;Simular inscrição&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;p id=&quot;mensagem&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C21.10</code> <span>p. 254 · laboratório · formulario.js</span></summary><p><a href="laboratorios/21-casos/formulario.js">Abrir ficheiro original: formulario.js</a> <span class="meta">— js</span></p><pre tabindex="0" aria-label="Código C21.10"><code>const form = document.getElementById(&quot;inscricao&quot;);
+const oficina = document.getElementById(&quot;oficina&quot;);
+const mensagem = document.getElementById(&quot;mensagem&quot;);
+
+form.addEventListener(&quot;submit&quot;, (evento) =&gt; {
+  evento.preventDefault();
+  if (oficina.value === &quot;web&quot;) {
+    oficina.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+    mensagem.textContent = &quot;Sem vagas. Escolha leitura digital.&quot;;
+    oficina.focus();
+    return;
+  }
+  oficina.removeAttribute(&quot;aria-invalid&quot;);
+  mensagem.textContent = &quot;Inscrição fictícia concluída.&quot;;
+});
+oficina.addEventListener(&quot;change&quot;, () =&gt; {
+  oficina.removeAttribute(&quot;aria-invalid&quot;);
+  mensagem.textContent = &quot;&quot;;
+});
+form.hidden = false;</code></pre></details><details><summary><code>C21.11</code> <span>p. 256 · laboratório · relatorio.html</span></summary><p><a href="laboratorios/21-casos/relatorio.html">Abrir ficheiro original: relatorio.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.11"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Relatório de empréstimos&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Relatório fictício&lt;/h1&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Empréstimos no primeiro e segundo trimestre&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th id=&quot;categoria&quot; rowspan=&quot;2&quot; scope=&quot;col&quot;&gt;Categoria&lt;/th&gt;
+          &lt;th id=&quot;t1&quot; colspan=&quot;2&quot;&gt;Trimestre 1&lt;/th&gt;
+          &lt;th id=&quot;t2&quot; colspan=&quot;2&quot;&gt;Trimestre 2&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th id=&quot;t1-ok&quot;&gt;Concluídos&lt;/th&gt;
+          &lt;th id=&quot;t1-at&quot;&gt;Em atraso&lt;/th&gt;
+          &lt;th id=&quot;t2-ok&quot;&gt;Concluídos&lt;/th&gt;
+          &lt;th id=&quot;t2-at&quot;&gt;Em atraso&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;th id=&quot;historia&quot; scope=&quot;row&quot;&gt;História&lt;/th&gt;
+          &lt;td headers=&quot;historia t1 t1-ok&quot;&gt;28&lt;/td&gt;
+          &lt;td headers=&quot;historia t1 t1-at&quot;&gt;2&lt;/td&gt;
+          &lt;td headers=&quot;historia t2 t2-ok&quot;&gt;34&lt;/td&gt;
+          &lt;td headers=&quot;historia t2 t2-at&quot;&gt;1&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th id=&quot;tecnologia&quot; scope=&quot;row&quot;&gt;Tecnologia&lt;/th&gt;
+          &lt;td headers=&quot;tecnologia t1 t1-ok&quot;&gt;41&lt;/td&gt;
+          &lt;td headers=&quot;tecnologia t1 t1-at&quot;&gt;5&lt;/td&gt;
+          &lt;td headers=&quot;tecnologia t2 t2-ok&quot;&gt;48&lt;/td&gt;
+          &lt;td headers=&quot;tecnologia t2 t2-at&quot;&gt;3&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details><summary><code>C21.12</code> <span>p. 258 · excerto (consultar contexto) · C21.12.html</span></summary><p><a href="exemplos/capitulo-21/C21.12.html">Abrir ficheiro original: C21.12.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.12"><code>&lt;video controls preload=&quot;metadata&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;
+  &lt;source src=&quot;formacao.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;legendas.vtt&quot;
+         srclang=&quot;pt&quot; label=&quot;Português&quot; default&gt;
+  O seu navegador não reproduz este vídeo.
+  &lt;a href=&quot;formacao.mp4&quot;&gt;Obter o vídeo&lt;/a&gt;
+&lt;/video&gt;
+&lt;p&gt;&lt;a href=&quot;transcricao.html&quot;&gt;Consultar transcrição revista&lt;/a&gt;&lt;/p&gt;</code></pre></details><details><summary><code>C21.13</code> <span>p. 259 · excerto (consultar contexto) · C21.13.vtt</span></summary><p><a href="exemplos/capitulo-21/C21.13.vtt">Abrir ficheiro original: C21.13.vtt</a> <span class="meta">— vtt</span></p><pre tabindex="0" aria-label="Código C21.13"><code>WEBVTT
+
+00:00:00.000 --&gt; 00:00:03.000
+Formador: Abra o catálogo.
+
+00:00:03.000 --&gt; 00:00:06.000
+Escolha História na lista de temas.</code></pre></details><details><summary><code>C21.14</code> <span>p. 261 · excerto (consultar contexto) · C21.14.html</span></summary><p><a href="exemplos/capitulo-21/C21.14.html">Abrir ficheiro original: C21.14.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.14"><code>&lt;title&gt;Oficina de leitura digital | Biblioteca Horizonte&lt;/title&gt;
+&lt;meta name=&quot;description&quot;
+      content=&quot;Datas e informações da oficina de leitura digital.&quot;&gt;
+&lt;link rel=&quot;canonical&quot;
+      href=&quot;https://biblioteca.example/noticias/oficina&quot;&gt;
+&lt;meta property=&quot;og:url&quot;
+      content=&quot;https://biblioteca.example/noticias/oficina&quot;&gt;
+&lt;meta property=&quot;og:title&quot; content=&quot;Oficina de leitura digital&quot;&gt;
+&lt;meta property=&quot;og:image&quot;
+      content=&quot;https://biblioteca.example/imagens/leitura.png&quot;&gt;</code></pre></details><details><summary><code>C21.15</code> <span>p. 261 · excerto (consultar contexto) · C21.15.http</span></summary><p><a href="exemplos/capitulo-21/C21.15.http">Abrir ficheiro original: C21.15.http</a> <span class="meta">— http</span></p><pre tabindex="0" aria-label="Código C21.15"><code>HTTP/1.1 301 Moved Permanently
+Location: https://biblioteca.example/noticias/oficina</code></pre></details><details><summary><code>C21.16</code> <span>p. 263 · excerto (consultar contexto) · C21.16.html</span></summary><p><a href="exemplos/capitulo-21/C21.16.html">Abrir ficheiro original: C21.16.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.16"><code>&lt;!-- Antipadrão para uma imagem principal, a investigar. --&gt;
+&lt;img src=&quot;sala-960.png&quot; loading=&quot;lazy&quot;
+     alt=&quot;Planta da sala de leitura&quot;&gt;</code></pre></details><details><summary><code>C21.17</code> <span>p. 263 · excerto (consultar contexto) · C21.17.html</span></summary><p><a href="exemplos/capitulo-21/C21.17.html">Abrir ficheiro original: C21.17.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.17"><code>&lt;!-- Alternativa a medir, não garantia de uma nota. --&gt;
+&lt;img src=&quot;sala-960.png&quot; width=&quot;960&quot; height=&quot;540&quot;
+     fetchpriority=&quot;high&quot;
+     alt=&quot;Planta da sala de leitura&quot;&gt;</code></pre></details><details><summary><code>C21.18</code> <span>p. 266 · excerto (consultar contexto) · C21.18.txt</span></summary><p><a href="exemplos/capitulo-21/C21.18.txt">Abrir ficheiro original: C21.18.txt</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C21.18"><code>html-avancado/
+  v1.3/
+    README.md
+    COMECE-AQUI.html
+    INDICE.md
+    exemplos/
+      capitulo-01/
+    laboratorios/
+      01-historia/
+    documentacao/</code></pre></details><details><summary><code>C21.19</code> <span>p. 267 · excerto (consultar contexto) · C21.19.sh</span></summary><p><a href="exemplos/capitulo-21/C21.19.sh">Abrir ficheiro original: C21.19.sh</a> <span class="meta">— bash</span></p><pre tabindex="0" aria-label="Código C21.19"><code>python --version
+node --version
+python -m http.server 8000 --bind 127.0.0.1</code></pre></details><details><summary><code>C21.20</code> <span>p. 267 · excerto (consultar contexto) · C21.20.sh</span></summary><p><a href="exemplos/capitulo-21/C21.20.sh">Abrir ficheiro original: C21.20.sh</a> <span class="meta">— bash</span></p><pre tabindex="0" aria-label="Código C21.20"><code>git status
+git diff --stat
+git log -5 --oneline</code></pre></details><details><summary><code>C21.21</code> <span>p. 269 · excerto (consultar contexto) · C21.21.html</span></summary><p><a href="exemplos/capitulo-21/C21.21.html">Abrir ficheiro original: C21.21.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.21"><code>&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;title&gt;Catálogo | Biblioteca Horizonte&lt;/title&gt;
+  &lt;link rel=&quot;alternate&quot; hreflang=&quot;pt-PT&quot;
+        href=&quot;https://biblioteca.example/pt/catalogo/&quot;&gt;
+  &lt;link rel=&quot;alternate&quot; hreflang=&quot;en&quot;
+        href=&quot;https://biblioteca.example/en/catalogue/&quot;&gt;
+&lt;/head&gt;</code></pre></details><details><summary><code>C21.22</code> <span>p. 270 · excerto (consultar contexto) · C21.22.html</span></summary><p><a href="exemplos/capitulo-21/C21.22.html">Abrir ficheiro original: C21.22.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.22"><code>&lt;nav aria-label=&quot;Idiomas&quot;&gt;
+  &lt;a href=&quot;../catalogo/&quot; lang=&quot;pt-PT&quot; aria-current=&quot;page&quot;&gt;
+    Português
+  &lt;/a&gt;
+  &lt;a href=&quot;../../en/catalogue/&quot; lang=&quot;en&quot;&gt;English&lt;/a&gt;
+&lt;/nav&gt;</code></pre></details><details><summary><code>C21.23</code> <span>p. 270 · excerto (consultar contexto) · C21.23.html</span></summary><p><a href="exemplos/capitulo-21/C21.23.html">Abrir ficheiro original: C21.23.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.23"><code>&lt;p&gt;Oficina: &lt;time datetime=&quot;2027-06-05&quot;&gt;5 de junho de 2027&lt;/time&gt;.&lt;/p&gt;
+&lt;p lang=&quot;en&quot;&gt;Workshop: &lt;time datetime=&quot;2027-06-05&quot;&gt;5 June 2027&lt;/time&gt;.&lt;/p&gt;</code></pre></details><details><summary><code>C21.24</code> <span>p. 271 · excerto (consultar contexto) · C21.24.html</span></summary><p><a href="exemplos/capitulo-21/C21.24.html">Abrir ficheiro original: C21.24.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C21.24"><code>&lt;p&gt;Leitor: &lt;bdi dir=&quot;auto&quot;&gt;&amp;#x0644;&amp;#x064A;&amp;#x0644;&amp;#x0649;&lt;/bdi&gt; — 3 livros&lt;/p&gt;
+&lt;p&gt;Livro: &lt;bdi dir=&quot;auto&quot;&gt;Web Standards&lt;/bdi&gt; — disponível&lt;/p&gt;</code></pre></details><details><summary><code>C21.25</code> <span>p. 273 · excerto (consultar contexto) · C21.25.yaml</span></summary><p><a href="exemplos/capitulo-21/C21.25.yaml">Abrir ficheiro original: C21.25.yaml</a> <span class="meta">— yaml</span></p><pre tabindex="0" aria-label="Código C21.25"><code>name: Verificar exemplos HTML v1.3
+on:
+  pull_request:
+  push:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - uses: actions/setup-node@v4
+        with:
+          node-version: &quot;22&quot;
+      - name: Dependências de teste
+        run: python -m pip install Pillow
+      - name: Verificar laboratórios
+        run: python html-avancado/v1.3/documentacao/testes/verificar.py</code></pre></details><details><summary><code>C21.26</code> <span>p. 274 · excerto (consultar contexto) · C21.26.txt</span></summary><p><a href="exemplos/capitulo-21/C21.26.txt">Abrir ficheiro original: C21.26.txt</a> <span class="meta">— text</span></p><pre tabindex="0" aria-label="Código C21.26"><code>Título: Corrigir descrição de instruções do formulário
+Versão afetada: HTML Avançado v1.3
+Exemplo: identificar o código no índice
+Problema: ID referenciado não existe no documento
+Alteração: restaurar referência para instrução adequada
+Verificação: estrutura, árvore de acessibilidade e teclado
+Limitação: combinar leitores de ecrã ainda não testados
+Impacto editorial: avaliar errata ou nova edição</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section><section id="capitulo-22"><h2>Apêndices de consulta profissional</h2><p class="meta">PDF: p. 276 · 2 blocos de código</p><h3>Código do livro</h3><details><summary><code>C22.01</code> <span>p. 281 · excerto (consultar contexto) · C22.01.html</span></summary><p><a href="exemplos/capitulo-22/C22.01.html">Abrir ficheiro original: C22.01.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C22.01"><code>&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Título específico | Nome do site&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Resumo fiel do documento.&quot;&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;icon.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;https://example.com/pagina/&quot;&gt;
+&lt;meta property=&quot;og:title&quot; content=&quot;Título específico&quot;&gt;
+&lt;meta property=&quot;og:type&quot; content=&quot;website&quot;&gt;
+&lt;meta property=&quot;og:url&quot; content=&quot;https://example.com/pagina/&quot;&gt;
+&lt;meta property=&quot;og:image&quot; content=&quot;https://example.com/partilha.png&quot;&gt;</code></pre></details><details><summary><code>C22.02</code> <span>p. 287 · excerto (consultar contexto) · C22.02.html</span></summary><p><a href="exemplos/capitulo-22/C22.02.html">Abrir ficheiro original: C22.02.html</a> <span class="meta">— html</span></p><pre tabindex="0" aria-label="Código C22.02"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-PT&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Título específico da página&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Resumo verdadeiro da página.&quot;&gt;
+  &lt;link rel=&quot;icon&quot; href=&quot;assets/icon.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/main.css&quot;&gt;
+  &lt;!-- Acrescentar canonical e Open Graph com URLs finais quando necessário. --&gt;
+  &lt;script src=&quot;js/app.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class=&quot;skip&quot; href=&quot;#principal&quot;&gt;Saltar para o conteúdo&lt;/a&gt;
+  &lt;header&gt;
+    &lt;p&gt;Identidade do site&lt;/p&gt;
+    &lt;nav aria-label=&quot;Principal&quot;&gt;
+      &lt;a href=&quot;index.html&quot;&gt;Início&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main id=&quot;principal&quot; tabindex=&quot;-1&quot;&gt;
+    &lt;h1&gt;Título principal&lt;/h1&gt;
+    &lt;p&gt;Conteúdo.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;Informação de rodapé.&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><p><a href="#inicio">Voltar ao índice de capítulos</a></p></section></main>
+<footer>Beyond the Basics · HTML Avançado · edição v1.3</footer></body></html>

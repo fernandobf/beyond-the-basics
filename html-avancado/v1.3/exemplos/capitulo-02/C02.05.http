@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Cache-Control: max-age=60
+
+<!doctype html>
+<title>Catálogo</title>
+<h1>História</h1>

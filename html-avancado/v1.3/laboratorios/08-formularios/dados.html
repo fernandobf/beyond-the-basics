@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observação de dados</title>
+  <script src="dados.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Pesquisa de demonstração</h1>
+    <form id="pesquisa">
+      <label for="termo">Termo</label>
+      <input id="termo" name="q" required>
+      <label><input type="checkbox" name="disponivel"
+                    value="sim"> Apenas disponíveis</label>
+      <button type="submit">Ver dados</button>
+    </form>
+    <h2>Dados locais</h2>
+    <pre id="saida" aria-live="polite"></pre>
+  </main>
+</body>
+</html>

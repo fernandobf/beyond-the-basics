@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços interativos</title>
+<h1>Informações</h1>
+<details>
+  <summary>Horários</summary>
+  <p>Segunda a sexta, das 9h às 18h.</p>
+</details>
+<p><button type="button" popovertarget="ajuda">Ajuda breve</button></p>
+<div id="ajuda" popover>Consulte a secção Contactos.</div>
+<p><a id="mais" href="#contactos">Contactos</a></p>
+<dialog id="modal" aria-labelledby="modal-titulo">
+  <h2 id="modal-titulo">Contactos</h2>
+  <p>Informação disponível no balcão.</p>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+<section id="contactos">
+  <h2>Contactos</h2><p>Informação disponível no balcão.</p>
+</section>
+<label for="progresso">Tarefas concluídas</label>
+<progress id="progresso" max="4" value="2">2 de 4</progress>
+<p>2 de 4</p>
+<label for="ocupacao">Ocupação da sala</label>
+<meter id="ocupacao" min="0" max="20" value="8">8 de 20</meter>
+<p>8 de 20 lugares ocupados</p>
+<script src="app.js" defer></script>

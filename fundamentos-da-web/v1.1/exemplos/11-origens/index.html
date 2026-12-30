@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitura de um livro em JSON · Oficina 11</title>
+  <style>
+    body { font:1.1rem/1.6 system-ui,sans-serif; margin:4rem auto; max-width:42rem; padding:0 1.4rem; color:#263137 }
+    button { font: inherit; padding:.6rem 1rem; background:#263137; color:white; border:0; border-radius:.4rem }
+    :focus-visible { outline:3px solid #166045; outline-offset:4px }
+    output { display:block; padding:1rem; background:#eef2f1; margin:1.2rem 0 }
+    code {overflow-wrap:anywhere; color:#165339}
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <p>Beyond the Basics · Fundamentos da Web · Oficina 11</p>
+  <h1>O mesmo JSON em dois ambientes</h1>
+  <p>Modo de abertura atual <code id="esquema"></code></p>
+  <p>Abra o painel Rede e selecione o botão para tentar ler <a href="livro.json">livro.json</a>.</p>
+  <button type="button" id="consultar">Consultar livro</button>
+  <output id="estado" aria-live="polite">A aguardar consulta.</output>
+  <noscript>Ative JavaScript neste exemplo para executar a experiência.</noscript>
+  <p>Para comparar, consulte as páginas 56 a 58. O resultado de uma leitura direta pode variar entre navegadores.</p>
+  <a href="../../COMECE-AQUI.html">Voltar às oficinas</a>
+</body></html>

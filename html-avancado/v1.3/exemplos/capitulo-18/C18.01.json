@@ -1,0 +1,12 @@
+{
+  "Região de conteúdo": {
+    "prefix": "mainsec",
+    "body": [
+      "<main id=\"principal\">",
+      "  <h1>${1:Título}</h1>",
+      "  <p>${2:Conteúdo}</p>",
+      "</main>"
+    ],
+    "description": "Estrutura semântica a personalizar"
+  }
+}

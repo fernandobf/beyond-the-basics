@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; object-src 'none';
+                 base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pré-visualização segura</title>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Pré-visualizar texto</h1>
+  <label for="texto">Texto de demonstração</label>
+  <input id="texto" maxlength="160" value="&lt;em&gt;Exemplo&lt;/em&gt;">
+  <p><button id="ver" type="button">Pré-visualizar</button></p>
+  <p id="resultado" role="status"></p>
+</body>
+</html>

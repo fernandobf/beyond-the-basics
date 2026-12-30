@@ -1,0 +1,5 @@
+Decisão: disponibilizar o catálogo como HTML.
+Contexto: conteúdo pequeno, consulta e leitura prioritárias.
+Alternativas: renderização integral no cliente.
+Consequência: manutenção da fonte e teste de ligações.
+Verificação: navegação sem JavaScript e leitura do conteúdo.

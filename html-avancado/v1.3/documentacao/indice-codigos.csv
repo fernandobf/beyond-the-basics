@@ -1,0 +1,147 @@
+﻿id,capitulo,titulo,pagina_pdf,linguagem,tipo,caminho,sha256
+C01.01,01,História e evolução da Web,13,html,laboratório,laboratorios/01-historia/index.html,51253d2eaccafcc312aea5a564ec6c97b26818803558d97ee75cf14450c6d380
+C01.02,01,História e evolução da Web,16,html,excerto (consultar contexto),exemplos/capitulo-01/C01.02.html,530447f1d95a21ad01d0d5780e2e6afa1467ac1ce66a4139acf127d0b639ceee
+C02.01,02,Arquitetura e comunicação na Web,22,http,excerto (consultar contexto),exemplos/capitulo-02/C02.01.http,09df2ee228a6f9e77516759ed7bec8cfe36d6dd481bffca37b64ceaa619e2a5b
+C02.02,02,Arquitetura e comunicação na Web,26,html,laboratório,laboratorios/02-http/index.html,b9fd6cea529092e339408b4ba8d5dafd0761fdb69c9c495ff686a8941b55e519
+C02.03,02,Arquitetura e comunicação na Web,26,text,excerto (consultar contexto),exemplos/capitulo-02/C02.03.txt,b972c239cba4db6fc0c51581a073d931c7615cb81e1647d7bbce84eb94af43d7
+C02.04,02,Arquitetura e comunicação na Web,27,http,excerto (consultar contexto),exemplos/capitulo-02/C02.04.http,62022a419e3b32c585eb3d4971628505e5ef78fd9d6cb61fe52e7bfb3428a16f
+C02.05,02,Arquitetura e comunicação na Web,27,http,excerto (consultar contexto),exemplos/capitulo-02/C02.05.http,f0fff6b55a457018cfe6ad92c15b146f72648b5ca1d127a0a1edd8edb67573e7
+C02.06,02,Arquitetura e comunicação na Web,28,python,laboratório,laboratorios/02-http/servidor.py,00cb75b20c19848ece76c1e89b418c8fe19cf38c9093b3008b595694395c804c
+C02.07,02,Arquitetura e comunicação na Web,29,bash,excerto (consultar contexto),exemplos/capitulo-02/C02.07.sh,7b23beaac2be24de6ce124efd92a81d82c2a3864e0860818035188c9d36a2c24
+C03.01,03,Como os navegadores funcionam,33,html,excerto (consultar contexto),exemplos/capitulo-03/C03.01.html,d940ab283ad80e4c8f68c4dac6ca6b84ff69f0ef2cf8036a3cac7d346d1802ea
+C03.02,03,Como os navegadores funcionam,38,html,laboratório,laboratorios/03-navegador/index.html,33a5c8cdbe64a43dc9b6eadf1fd2f354b84af9990a4610414a54ceda1279314b
+C03.03,03,Como os navegadores funcionam,39,javascript,laboratório,laboratorios/03-navegador/app.js,f668cfa75c83a759aa3f72b7b6b50efef6b1ceee8806f76e9aed25c0983837e7
+C03.04,03,Como os navegadores funcionam,40,html,excerto (consultar contexto),exemplos/capitulo-03/C03.04.html,4440aeea914a697d59bc4ffe9cd84fc6ea5b87b201b7a0aea71c8e824d263626
+C03.05,03,Como os navegadores funcionam,40,html,excerto (consultar contexto),exemplos/capitulo-03/C03.05.html,69b8a479236f04ab6cde96a2b1093223865002256ca0b8b0fda3945abcd1b67a
+C03.06,03,Como os navegadores funcionam,42,js,excerto (consultar contexto),exemplos/capitulo-03/C03.06.js,6bd1b1cd29917cfcdd6330baf74c390d0b37c985632f594ca2cf4d25d41b9ebf
+C04.01,04,Anatomia e sintaxe profunda do HTML,46,html,excerto (consultar contexto),exemplos/capitulo-04/C04.01.html,aa43fccd79d9f4f83e91b0ce4b7650bc016b08366da7c1b43223f018f480756b
+C04.02,04,Anatomia e sintaxe profunda do HTML,50,html,excerto (consultar contexto),exemplos/capitulo-04/C04.02.html,a51574e892ddc9ccfbd7e6a63f07f97867aad405130549ce7cedeac72618a898
+C04.03,04,Anatomia e sintaxe profunda do HTML,51,html,laboratório,laboratorios/04-sintaxe/index.html,29a2218a748d1530a8a25c4fda14a278789356eeab443c06db39717230951636
+C04.04,04,Anatomia e sintaxe profunda do HTML,52,html,excerto (consultar contexto),exemplos/capitulo-04/C04.04.html,8257d6dd0b507b0df574bc3b22006a95aba58b5d8cf46e662044cfea553bdefd
+C04.05,04,Anatomia e sintaxe profunda do HTML,53,html,excerto (consultar contexto),exemplos/capitulo-04/C04.05.html,dddd1726f089e7ac7655804f61edfcd4368b686f36c51f42a5992ddc5b3c97e4
+C04.06,04,Anatomia e sintaxe profunda do HTML,54,html,laboratório,laboratorios/04-sintaxe/estrutura.html,ba51d10cd16376b9cc63e7ce3661406bd04d4aa78b9f370e2139dfb3d301a920
+C05.01,05,DOM: Document Object Model,57,html,excerto (consultar contexto),exemplos/capitulo-05/C05.01.html,41e2df3e48645284841c749812722377c9ed3954d3afd205e93af609c5b745f1
+C05.02,05,DOM: Document Object Model,59,html,excerto (consultar contexto),exemplos/capitulo-05/C05.02.html,9ec77bf33028189868b471c78b71eed910b741c771a17e59c0a415f7535c6f4b
+C05.03,05,DOM: Document Object Model,60,javascript,excerto (consultar contexto),exemplos/capitulo-05/C05.03.js,3f020c225229bf6326f656ef488b57a608a410cf3bf3b73322cab33b32602d81
+C05.04,05,DOM: Document Object Model,62,html,laboratório,laboratorios/05-dom/index.html,81b00a6534919b7281bcc07065415948f87b2167bc95fb0a2d912e2488cfb0eb
+C05.05,05,DOM: Document Object Model,62,javascript,laboratório,laboratorios/05-dom/app.js,230f38783ae93c4cd6b514fd83b60c279422999017074f9e1dc935683adcc571
+C05.06,05,DOM: Document Object Model,63,html,excerto (consultar contexto),exemplos/capitulo-05/C05.06.html,6ba7eb00427d76c3ec4c980b16ce78ce1311ee082daf13cb987a618d5a6514e8
+C05.07,05,DOM: Document Object Model,63,js,excerto (consultar contexto),exemplos/capitulo-05/C05.07.js,f3f840bd26deaf76c7ff9bb051d1c1d3c1e0e07a3672b0113d580b915520c77d
+C05.08,05,DOM: Document Object Model,64,js,excerto (consultar contexto),exemplos/capitulo-05/C05.08.js,5a70aa491b44591a662fc199e143f7508387ec85b78df32d7a13fdb65fe5368e
+C05.09,05,DOM: Document Object Model,65,html,laboratório,laboratorios/05-dom/acoes.html,29d7c298dfac96823d4f2efd9c4cd38e9c10837d6be83e379af6c559b76ebb30
+C05.10,05,DOM: Document Object Model,65,js,laboratório,laboratorios/05-dom/acoes.js,2433b3befb02ca7cae604db11dce5970eb5dcadb41127fbd66f6b75a7a5e9d19
+C06.01,06,Semântica e arquitetura da informação,71,html,excerto (consultar contexto),exemplos/capitulo-06/C06.01.html,49cf791c4f18b2c772367bf86ce1e9b18b48c232878e583f1cef7858b5de5f60
+C06.02,06,Semântica e arquitetura da informação,74,html,laboratório,laboratorios/06-semantica/index.html,b509f9c564c99999149b891fda13a84aa416fb7bdfcc213a43f24374290eb65f
+C06.03,06,Semântica e arquitetura da informação,75,html,excerto (consultar contexto),exemplos/capitulo-06/C06.03.html,eb1d27e9f5445b84d6a31e0abd629ea85d12f5264631098191be0012d7c156a5
+C06.04,06,Semântica e arquitetura da informação,77,html,excerto (consultar contexto),exemplos/capitulo-06/C06.04.html,72058218d905b475bf27ffcab07960dcb18e09a9879a7572e5b2f026ae452e54
+C07.01,07,"Navegação, listas e dados tabulares",83,html,excerto (consultar contexto),exemplos/capitulo-07/C07.01.html,14da703feb056af1634c42de590688a7746e992f541f52b48b6cf226386524fe
+C07.02,07,"Navegação, listas e dados tabulares",84,html,excerto (consultar contexto),exemplos/capitulo-07/C07.02.html,1d300e33dd0538f2b23ce4a353ee1ac11e52c0c7e74d095d202d4ce0b3854c69
+C07.03,07,"Navegação, listas e dados tabulares",86,html,laboratório,laboratorios/07-navegacao/index.html,537b05a87d5a6abf363dff28385babd90fe1ba0e10b9cd4951ec85cd7b526444
+C07.04,07,"Navegação, listas e dados tabulares",87,html,excerto (consultar contexto),exemplos/capitulo-07/C07.04.html,c04ceba056cac250ac8586833152252ebe356b13f54f85b77306ea918043b3d0
+C07.05,07,"Navegação, listas e dados tabulares",88,html,laboratório,laboratorios/07-navegacao/horarios.html,6901a692dd218fa452a63ebc74b0d0d62da5887f2cbb1e428f46f8042502eabf
+C08.01,08,Formulários HTML profissionais,96,javascript,excerto (consultar contexto),exemplos/capitulo-08/C08.01.js,3da10845d3bc23ee49e09267a58e98cdc8422740d68197a3fe3d8093a4e46f28
+C08.02,08,Formulários HTML profissionais,98,html,laboratório,laboratorios/08-formularios/index.html,9e88fe1c9b224ec9ef4cf074826611401cb5db7bd293835fcebe29dad249b71d
+C08.03,08,Formulários HTML profissionais,99,javascript,laboratório,laboratorios/08-formularios/app.js,2558093541189398802c8f366ce19bee3b076686c630fa190a8c27093084bd4f
+C08.04,08,Formulários HTML profissionais,100,html,excerto (consultar contexto),exemplos/capitulo-08/C08.04.html,68123dcebda6b4ff86d1d4b6044442dcd64b3be5a1fe8ba3c37e9d4d489ac766
+C08.05,08,Formulários HTML profissionais,101,html,excerto (consultar contexto),exemplos/capitulo-08/C08.05.html,082efafdf2185d73d64c8ab41ca53a5c084cf3e14f71fd7da6e86a4d03f1f79f
+C08.06,08,Formulários HTML profissionais,101,html,laboratório,laboratorios/08-formularios/dados.html,878956a89b0eb23d0709675bb790e12d38ef7929f3c13943bbcb61e9a5686f0f
+C08.07,08,Formulários HTML profissionais,102,js,laboratório,laboratorios/08-formularios/dados.js,6e831411353e359157ceda392e52c2d4f4458fa1f7c6d8cc53a56c9796d18cd2
+C09.01,09,Elementos interativos e recursos nativos,106,html,excerto (consultar contexto),exemplos/capitulo-09/C09.01.html,d73a050dd87e0f08e46ccbf3914cf970cf88e2e604178ab1de4d6209dd4f74fe
+C09.02,09,Elementos interativos e recursos nativos,110,html,laboratório,laboratorios/09-interacao/index.html,40b79131d2c4f86437b13755927b89d458e861091b33a295dc574bcd761b881b
+C09.03,09,Elementos interativos e recursos nativos,110,javascript,laboratório,laboratorios/09-interacao/app.js,87e9ab598bb3848804dea912ca871cabfa1de79c96a685038bbc4714de743507
+C09.04,09,Elementos interativos e recursos nativos,112,html,excerto (consultar contexto),exemplos/capitulo-09/C09.04.html,304ee718986c47b617d4af1979f6b285c58c55f3459735c7b7bfbc8b8da3bdfd
+C09.05,09,Elementos interativos e recursos nativos,112,html,excerto (consultar contexto),exemplos/capitulo-09/C09.05.html,23f4aaa2a453eaf5f6c30810d7c4b842eeaca38b0c1280d35d7235c66a725117
+C09.06,09,Elementos interativos e recursos nativos,113,html,laboratório,laboratorios/09-interacao/apoio.html,b5aa15c2e8978852515634a14d30930f86cb0673c0976829d4af091478e999e7
+C10.01,10,"Imagens, vídeo, áudio e conteúdos incorporados",117,html,excerto (consultar contexto),exemplos/capitulo-10/C10.01.html,5830493909474bcdf1c8eb884108a21dc56f67d9477e8d88d4f6e523d4f5fea4
+C10.02,10,"Imagens, vídeo, áudio e conteúdos incorporados",120,html,excerto (consultar contexto),exemplos/capitulo-10/C10.02.html,54bdc2b7fe4dec749b38e862a9df3a8074ebcfcfa6fbd954a65d855b9f881b70
+C10.03,10,"Imagens, vídeo, áudio e conteúdos incorporados",122,html,laboratório,laboratorios/10-media/index.html,8a2fb50296abea77e3270c23ae8316f2bbc103c5d0ec7f83dc1d69b5d7324348
+C10.04,10,"Imagens, vídeo, áudio e conteúdos incorporados",123,vtt,laboratório,laboratorios/10-media/legendas.vtt,cc79fcbc5d2ee463559a5e3a2c6011093e4420d1c02693cb7d6793691fcd47e1
+C10.05,10,"Imagens, vídeo, áudio e conteúdos incorporados",125,html,excerto (consultar contexto),exemplos/capitulo-10/C10.05.html,b3b5350c2781a7e3831d61c9aaae9488201b6c51335f561c614db283ad77654a
+C10.06,10,"Imagens, vídeo, áudio e conteúdos incorporados",125,js,excerto (consultar contexto),exemplos/capitulo-10/C10.06.js,09cbd550fbb8c98558644b53834e8ac87f672481021857095f4f89454e286b28
+C11.01,11,Fundamentos da acessibilidade Web,134,html,laboratório,laboratorios/11-acessibilidade/index.html,a4dcfa368390d5270bbdb75411c931b6a224cd108865bc5dec1772fba54e2dda
+C12.01,12,Implementação de interfaces acessíveis,141,html,excerto (consultar contexto),exemplos/capitulo-12/C12.01.html,c68b400c3418859eaea2eec0ac28f1b7128af5a762cd91a80340c778152c67ad
+C12.02,12,Implementação de interfaces acessíveis,143,html,excerto (consultar contexto),exemplos/capitulo-12/C12.02.html,002594b932b48170c76e02403453cf75427c8d433900bcdabb6c22724079408a
+C12.03,12,Implementação de interfaces acessíveis,145,html,laboratório,laboratorios/12-interface/index.html,520f3d889261a274c150cbdf8192442a9e05a91da4575e638fff4ead28a52e04
+C12.04,12,Implementação de interfaces acessíveis,146,css,laboratório,laboratorios/12-interface/style.css,c1c41db934aec7ab5e03e9bda16ad8085b95f1316c82435dbfae38fdf952455a
+C12.05,12,Implementação de interfaces acessíveis,146,html,excerto (consultar contexto),exemplos/capitulo-12/C12.05.html,1418bbb71101ceb3c597a4ff29ca1affd505b8fb8b3fd3e6de9999a39e483976
+C12.06,12,Implementação de interfaces acessíveis,147,html,excerto (consultar contexto),exemplos/capitulo-12/C12.06.html,2a3c75e79ca2b667fb97ba97df57915c18a1a39ced8d961cdbecb45a5e9efea9
+C12.07,12,Implementação de interfaces acessíveis,147,html,excerto (consultar contexto),exemplos/capitulo-12/C12.07.html,80365035cd15e512ac03b9e3815fc2800f67ea1db7d9ae884429ab00493e0f46
+C12.08,12,Implementação de interfaces acessíveis,148,html,laboratório,laboratorios/12-interface/atalho.html,80e2c254c8907cffac8324b4c7efca91341808c13621c79c3ecce714ef0129d8
+C13.01,13,WAI-ARIA e auditorias de acessibilidade,153,html,excerto (consultar contexto),exemplos/capitulo-13/C13.01.html,471a2db4c140608f2bfce0c755d883d3ea6a017cbe92bce05f552e4b0c51540f
+C13.02,13,WAI-ARIA e auditorias de acessibilidade,153,javascript,excerto (consultar contexto),exemplos/capitulo-13/C13.02.js,b4d97b7ce0f27c93936b7401fbc61f93683b82a9e6e0917fcd2a367b9555843b
+C13.03,13,WAI-ARIA e auditorias de acessibilidade,157,html,laboratório,laboratorios/13-aria/index.html,4b024df1673ef706211ebe2304c7af61249ed2e82171c19a2199f9134e14a1b6
+C13.04,13,WAI-ARIA e auditorias de acessibilidade,157,javascript,laboratório,laboratorios/13-aria/app.js,949551fde001af0742253b11304f7be90601dd516161167ca993c160081c5a56
+C13.05,13,WAI-ARIA e auditorias de acessibilidade,158,html,excerto (consultar contexto),exemplos/capitulo-13/C13.05.html,a3492aa27f8a872c4751dbf6ae7736b041b87457250fbe185e3615144bb411bf
+C13.06,13,WAI-ARIA e auditorias de acessibilidade,159,html,excerto (consultar contexto),exemplos/capitulo-13/C13.06.html,aed88177042abe93b8de18f4a4de739658aac30cf8b1ba1c95b9f871de49ab59
+C13.07,13,WAI-ARIA e auditorias de acessibilidade,160,js,excerto (consultar contexto),exemplos/capitulo-13/C13.07.js,33abc34183008d633c1d66872dfe2b68cd9e2d40dd6888d84b0910da253d8030
+C14.01,14,SEO técnico e descoberta de conteúdos,166,text,excerto (consultar contexto),exemplos/capitulo-14/C14.01.txt,72c4dbe59261e877e93deb8f193158ac484ed4128d8ee36534383f211b07d9a1
+C14.02,14,SEO técnico e descoberta de conteúdos,168,html,laboratório,laboratorios/14-seo/index.html,d815a8aec7adf0ab38055de77239da0e86c695cedbc3ab3b7fa5862871ddaad8
+C14.03,14,SEO técnico e descoberta de conteúdos,168,xml,laboratório,laboratorios/14-seo/sitemap.xml,2d28caab4b6d31536bac282beeafec21d85aaf45a33d66b0c91be48684d53ac3
+C14.04,14,SEO técnico e descoberta de conteúdos,169,xml,excerto (consultar contexto),exemplos/capitulo-14/C14.04.xml,5dc61c7b9ab624e4333a2b3ec0b87acf8be317fe9dac43560352d57b961bf885
+C14.05,14,SEO técnico e descoberta de conteúdos,170,html,excerto (consultar contexto),exemplos/capitulo-14/C14.05.html,3202d58a80f5fecf2ec12b734c7888bfa00ed48425cf07d1db426b02cdc48c72
+C15.01,15,"Metadados, Social Media e Web Semântica",175,html,excerto (consultar contexto),exemplos/capitulo-15/C15.01.html,f62880f3695a9b3f471dfead0350664297d5135800c500cee493e16805ed2303
+C15.02,15,"Metadados, Social Media e Web Semântica",177,html,excerto (consultar contexto),exemplos/capitulo-15/C15.02.html,8f511ef6e6a7a870906be84c01ec5559e5b7b7299fc406743eaf696a2b1a22a8
+C15.03,15,"Metadados, Social Media e Web Semântica",178,html,laboratório,laboratorios/15-metadados/index.html,69a7c04d92b98ad6473e65799a7c4d901e370c4061e5c0d82d4e1f4931b69ac3
+C15.04,15,"Metadados, Social Media e Web Semântica",179,xml,laboratório,laboratorios/15-metadados/icon.svg,b865c72f478e1fa7a58a177939f406db5f3482099c5388446ca4a34634b0898f
+C15.05,15,"Metadados, Social Media e Web Semântica",180,html,excerto (consultar contexto),exemplos/capitulo-15/C15.05.html,ac63c58e6c450a036d0e165f2ee0937322f9247767e6a2fad222dc4ba19c70d9
+C15.06,15,"Metadados, Social Media e Web Semântica",181,json,excerto (consultar contexto),exemplos/capitulo-15/C15.06.json,7a9b700fe1a93943aa9b6e6029b979c1f9d90cafb60834c9808636c016443f51
+C16.01,16,Web Performance e otimização,187,html,excerto (consultar contexto),exemplos/capitulo-16/C16.01.html,551d2aaed637ee247129925ad80c8d02d1438f72a504314cc50aeae538279af7
+C16.02,16,Web Performance e otimização,190,html,laboratório,laboratorios/16-performance/antes.html,6905d2ba4030b01bd08b1313b07f7afdfb298fbc301448a6ba942f6a26f8ba1e
+C16.03,16,Web Performance e otimização,191,html,laboratório,laboratorios/16-performance/depois.html,fddaeed9953d434fbb01bbff69c5d06121739f65807c45da08f97d537d859eab
+C16.04,16,Web Performance e otimização,193,html,excerto (consultar contexto),exemplos/capitulo-16/C16.04.html,d049711d2fc70581db98fc2fa889465c597de4c2e23e8f79c142f16db9458f42
+C16.05,16,Web Performance e otimização,195,js,excerto (consultar contexto),exemplos/capitulo-16/C16.05.js,09d8394271189433d63bff0b254c121fbf87ca8d4036a0f6bca98f7f96a36c5f
+C17.01,17,Segurança e privacidade na camada Web,202,http,excerto (consultar contexto),exemplos/capitulo-17/C17.01.http,2e28339eb7abe7ef05d34a412c77d06f174d358357eab5c276c6007a050a1e7e
+C17.02,17,Segurança e privacidade na camada Web,203,html,excerto (consultar contexto),exemplos/capitulo-17/C17.02.html,cdb884db2e60c314d77386150590f0318a980433e02d86acd659b2fbe2bf27da
+C17.03,17,Segurança e privacidade na camada Web,204,html,laboratório,laboratorios/17-seguranca/index.html,e2cf35d29fe56cad45d55ab4e9ba6dcfdfc6ca59ce6c306fd67b433c2444f67e
+C17.04,17,Segurança e privacidade na camada Web,204,javascript,laboratório,laboratorios/17-seguranca/app.js,edaa29d1fb295c12ce79f27d4a7d38cee80519e09f382708f585e7911341d700
+C17.05,17,Segurança e privacidade na camada Web,205,js,excerto (consultar contexto),exemplos/capitulo-17/C17.05.js,efd31643b692b20fd9b31dc479e31da8ecc04e433ea6a43b697965953a7858f1
+C17.06,17,Segurança e privacidade na camada Web,206,http,excerto (consultar contexto),exemplos/capitulo-17/C17.06.http,c7cf68cc4a5cd0649576eda00d1030611cd00e4c7e217cf038a68959d021a046
+C17.07,17,Segurança e privacidade na camada Web,207,html,excerto (consultar contexto),exemplos/capitulo-17/C17.07.html,1c8b46d3e3ebbc18f1dbf69d4d420bbabff38af4894125c5e7166c92d28bcbff
+C18.01,18,"Reutilização, templates e componentes",212,json,excerto (consultar contexto),exemplos/capitulo-18/C18.01.json,97aa3826edbc2747f06f7dff4c7f38402ddfcc46b3fd65c75b407ce3ad72aebb
+C18.02,18,"Reutilização, templates e componentes",213,html,excerto (consultar contexto),exemplos/capitulo-18/C18.02.html,7385643c1df660f67e2faa4251e94ddaa88cefbe805c82cf16a7a01ca40587c5
+C18.03,18,"Reutilização, templates e componentes",213,javascript,excerto (consultar contexto),exemplos/capitulo-18/C18.03.js,706069aa452cb8e724e319a34637c119cfc93450e91af4f40ab1b8c86879f779
+C18.04,18,"Reutilização, templates e componentes",215,javascript,excerto (consultar contexto),exemplos/capitulo-18/C18.04.js,b3acbc86f6a6b40723a87d89485fe8a9721076b80ccb9a8bd77172cabf250619
+C18.05,18,"Reutilização, templates e componentes",216,html,laboratório,laboratorios/18-templates/index.html,977596118052bcf6ccde9b437777301c49be4d150788550c00b3cfadd018108b
+C18.06,18,"Reutilização, templates e componentes",217,javascript,laboratório,laboratorios/18-templates/app.js,bd5f65518c4bce9780257a0624825a0be7a4f29251ad7dd4d81928ebec8ce2f8
+C18.07,18,"Reutilização, templates e componentes",218,html,excerto (consultar contexto),exemplos/capitulo-18/C18.07.html,e86cdaf263d15e27ed688fcbe0134e2eff80c8aacb043aa5d0a4f3a455e024c4
+C18.08,18,"Reutilização, templates e componentes",218,js,excerto (consultar contexto),exemplos/capitulo-18/C18.08.js,a1af303271620a6ae4aec1cbd397deaee6a329edbc0acd5e3acf8d8fe2aeda19
+C18.09,18,"Reutilização, templates e componentes",219,html,laboratório,laboratorios/18-templates/componente.html,7c19083805d473e11996f85eead7320acf4b6cd019f6f0ab1d2e6d9869987da7
+C18.10,18,"Reutilização, templates e componentes",219,js,laboratório,laboratorios/18-templates/componente.js,20e507f468d38f2f2768c12a9f902e1e0c77dd06b9566a003ff8205aae79d288
+C19.01,19,"Qualidade, compatibilidade e workflow profissional",224,html,excerto (consultar contexto),exemplos/capitulo-19/C19.01.html,b5e0d2d9de18e98c10ee9ccd8b86fbb59ff2c9c93477a30d53c7e77fffeee224
+C19.02,19,"Qualidade, compatibilidade e workflow profissional",226,bash,excerto (consultar contexto),exemplos/capitulo-19/C19.02.sh,47018a4fafd46b6534d1402a282d3fed9d45dea8ff6a48ca4ce5cbc06d1f46f1
+C19.03,19,"Qualidade, compatibilidade e workflow profissional",228,html,laboratório,laboratorios/19-qualidade/index.html,2648b1d2472fc1cd4410d3b0151187f70a82837e000cc85302b072bddd90be3b
+C19.04,19,"Qualidade, compatibilidade e workflow profissional",228,text,laboratório,laboratorios/19-qualidade/README.md,d5e939f87246732c120fea8ced91d1a0447988670197c9d5c0e7a9d731749773
+C19.05,19,"Qualidade, compatibilidade e workflow profissional",228,bash,excerto (consultar contexto),exemplos/capitulo-19/C19.05.sh,9be22263b584c0a2ba92ed2f07aa3ee04ff6d7e003dd4ebb4d64715e63a62a5c
+C19.06,19,"Qualidade, compatibilidade e workflow profissional",230,bash,excerto (consultar contexto),exemplos/capitulo-19/C19.06.sh,5f9f587a6595c59bd7c6939b12b28bcf018f179a25f756d48cb7965d2a738d4d
+C19.07,19,"Qualidade, compatibilidade e workflow profissional",230,text,excerto (consultar contexto),exemplos/capitulo-19/C19.07.txt,6b254f4ff3ef6574acd630c308d329525cf2115b1ba9d1ac45ef0752319d4d01
+C19.08,19,"Qualidade, compatibilidade e workflow profissional",231,bash,excerto (consultar contexto),exemplos/capitulo-19/C19.08.sh,1b10a391933c62354ac3e0083fd862290d2b29fef2064f95b0e4a7d48d9375d4
+C20.01,20,Projeto integrador: do código à publicação,237,html,laboratório,laboratorios/20-projeto/index.html,16dc838c22d253c979069d946ef1b2f4e4a86d623f313809d941f45f327ce028
+C20.02,20,Projeto integrador: do código à publicação,243,text,excerto (consultar contexto),exemplos/capitulo-20/C20.02.txt,2e9ee864972394aa3821b1187eac17c931f2f04423687939e75af8c6e042edbf
+C21.01,21,Caderno de casos profissionais,247,html,excerto (consultar contexto),exemplos/capitulo-21/C21.01.html,730cedd3081f9ddfe86f85469084e91b6e0c23da525d2bf182a24649c7d5db3f
+C21.02,21,Caderno de casos profissionais,248,html,excerto (consultar contexto),exemplos/capitulo-21/C21.02.html,bcb42e551d85674fdd4eec0edce8c1d7ce696d1dc7afa99b608d272299c6bdf9
+C21.03,21,Caderno de casos profissionais,249,text,excerto (consultar contexto),exemplos/capitulo-21/C21.03.txt,8e0a16ffd1984167b46a68b82df323d2cd5a4867c1a0e227a3e0bd4d40674db8
+C21.04,21,Caderno de casos profissionais,250,html,excerto (consultar contexto),exemplos/capitulo-21/C21.04.html,3d2a083e3d3d5c04901c4459ec8edd56305b9ed184e9afc6b96e8fbf57da2b59
+C21.05,21,Caderno de casos profissionais,250,html,excerto (consultar contexto),exemplos/capitulo-21/C21.05.html,3e9aa6601596022762d5ca1aac1a272e61a2fc764bbd7a9905825da7587d1487
+C21.06,21,Caderno de casos profissionais,250,js,excerto (consultar contexto),exemplos/capitulo-21/C21.06.js,501dffaeec6b5013c60c5665541c196b14a8ae16b9089d61db1677eb7d26d8e8
+C21.07,21,Caderno de casos profissionais,252,html,excerto (consultar contexto),exemplos/capitulo-21/C21.07.html,78f7e50212b4815ffe97148c5eac1f571deef0c77de067ec15e4b0ca0210429a
+C21.08,21,Caderno de casos profissionais,253,html,excerto (consultar contexto),exemplos/capitulo-21/C21.08.html,831c9f05f6ff27429c14fc4335383bc89e0cf4e062355a0f2b10b140aa04e2e1
+C21.09,21,Caderno de casos profissionais,253,html,laboratório,laboratorios/21-casos/formulario.html,bef7466781ddbe96b3867d556d533f4e9fb7d563bec5e35105d4021d67a47a9d
+C21.10,21,Caderno de casos profissionais,254,js,laboratório,laboratorios/21-casos/formulario.js,44728ff06271d966a4b596624777cd1a980bae638d01993593b622a34fd32372
+C21.11,21,Caderno de casos profissionais,256,html,laboratório,laboratorios/21-casos/relatorio.html,550d8bf566bde6788df4c90f2167086b31a14e6d0a9255388a04952610b894d7
+C21.12,21,Caderno de casos profissionais,258,html,excerto (consultar contexto),exemplos/capitulo-21/C21.12.html,a94c782ba6663d97a1645d923332a7f8fb1101b93e87cda9572b3a1333a23545
+C21.13,21,Caderno de casos profissionais,259,vtt,excerto (consultar contexto),exemplos/capitulo-21/C21.13.vtt,12d4b5bdea2b6b0cd7b26987fbbccdf4fbd048b8146477fd258f990e690b874d
+C21.14,21,Caderno de casos profissionais,261,html,excerto (consultar contexto),exemplos/capitulo-21/C21.14.html,643f964b80a85aeed45b3bf301ee81235a455e7cd75af9aead3cd6c086ec1b27
+C21.15,21,Caderno de casos profissionais,261,http,excerto (consultar contexto),exemplos/capitulo-21/C21.15.http,6534a6581daa84b6876478b22b6952e2dc1a1dda0b77342457154318026003c0
+C21.16,21,Caderno de casos profissionais,263,html,excerto (consultar contexto),exemplos/capitulo-21/C21.16.html,e2db9bee95f1ca57792e926d0fca006cf04e5c6ddfaf5f9c13f6e9643accb658
+C21.17,21,Caderno de casos profissionais,263,html,excerto (consultar contexto),exemplos/capitulo-21/C21.17.html,163560a9b87693aa474a5d05931fc2ffd178056676d64e9d13a2bdcbd64ada88
+C21.18,21,Caderno de casos profissionais,266,text,excerto (consultar contexto),exemplos/capitulo-21/C21.18.txt,3f6b6a1312dcc6a9d018bbdbcdf84c71839e6472f9cdc06419e6bf4540336fa8
+C21.19,21,Caderno de casos profissionais,267,bash,excerto (consultar contexto),exemplos/capitulo-21/C21.19.sh,604211880ae87cd3462e077e052bb1435b85f7892728eb85e0262bfa86801edf
+C21.20,21,Caderno de casos profissionais,267,bash,excerto (consultar contexto),exemplos/capitulo-21/C21.20.sh,8458dff212800a7a1f71fc91d0d3bcbb60060688f69e81d7d10f4a1dc90aab5e
+C21.21,21,Caderno de casos profissionais,269,html,excerto (consultar contexto),exemplos/capitulo-21/C21.21.html,2a1a7d5e8acc1c44bd4aea82bc2927ea87af124b82c25f4dd50049b7b1b64bc9
+C21.22,21,Caderno de casos profissionais,270,html,excerto (consultar contexto),exemplos/capitulo-21/C21.22.html,3eb1bf16138967a7bc4b1a01843f631fa820180b9d8bdc105208162194478051
+C21.23,21,Caderno de casos profissionais,270,html,excerto (consultar contexto),exemplos/capitulo-21/C21.23.html,cfb298ab3331ec9bd034cb241f32e9e58ce47fe9fcb858b8fe25c10b8f70c5b5
+C21.24,21,Caderno de casos profissionais,271,html,excerto (consultar contexto),exemplos/capitulo-21/C21.24.html,22ade8309d75b1e67a818166c9f2cfd50686d331bf3d3125681f8189b2eff5c7
+C21.25,21,Caderno de casos profissionais,273,yaml,excerto (consultar contexto),exemplos/capitulo-21/C21.25.yaml,b6a507de52395a8092e77a9735da2e191bab4d211bf420834826dc087fdcffe4
+C21.26,21,Caderno de casos profissionais,274,text,excerto (consultar contexto),exemplos/capitulo-21/C21.26.txt,6dec3e939bddb3240fad5a954af913063555809675c8161fdc20bfa34f379262
+C22.01,22,Apêndices de consulta profissional,281,html,excerto (consultar contexto),exemplos/capitulo-22/C22.01.html,d2b538523796f057ee1ec4a5f3c8590f01385d5fe9e48c643131d4d24cd7dd1a
+C22.02,22,Apêndices de consulta profissional,287,html,excerto (consultar contexto),exemplos/capitulo-22/C22.02.html,efbb269df0ca3b8ef6ec6deb6603eaf134bedbb585a34b7d49c70a564a0f55b6

@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body {
+  max-width: 46rem; margin: auto; padding: 1rem;
+  font: 1.1rem/1.6 system-ui, sans-serif;
+  color: #172027; background: #fdfbf8;
+}
+.skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%);
+}
+:focus-visible { outline: 3px solid #9b321b; outline-offset: 3px; }
+a { color: #97331b; }
+input, button { font: inherit; max-width: 100%; padding: .5rem; }
+label { display: block; }

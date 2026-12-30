@@ -1,0 +1,7 @@
+biblioteca/
+  index.html
+  paginas/
+    catalogo.html
+  assets/
+    style.css
+    capa.png

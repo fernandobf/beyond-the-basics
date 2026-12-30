@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório de empréstimos</title>
+</head>
+<body>
+  <main>
+    <h1>Relatório fictício</h1>
+    <table>
+      <caption>Empréstimos no primeiro e segundo trimestre</caption>
+      <thead>
+        <tr>
+          <th id="categoria" rowspan="2" scope="col">Categoria</th>
+          <th id="t1" colspan="2">Trimestre 1</th>
+          <th id="t2" colspan="2">Trimestre 2</th>
+        </tr>
+        <tr>
+          <th id="t1-ok">Concluídos</th>
+          <th id="t1-at">Em atraso</th>
+          <th id="t2-ok">Concluídos</th>
+          <th id="t2-at">Em atraso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th id="historia" scope="row">História</th>
+          <td headers="historia t1 t1-ok">28</td>
+          <td headers="historia t1 t1-at">2</td>
+          <td headers="historia t2 t2-ok">34</td>
+          <td headers="historia t2 t2-at">1</td>
+        </tr>
+        <tr>
+          <th id="tecnologia" scope="row">Tecnologia</th>
+          <td headers="tecnologia t1 t1-ok">41</td>
+          <td headers="tecnologia t1 t1-at">5</td>
+          <td headers="tecnologia t2 t2-ok">48</td>
+          <td headers="tecnologia t2 t2-at">3</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

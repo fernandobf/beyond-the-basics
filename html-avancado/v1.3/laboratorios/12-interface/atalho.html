@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navegação por teclado</title>
+  <style>
+    .atalho { position: absolute; transform: translateY(-200%); }
+    .atalho:focus { transform: none; background: white; }
+    :focus-visible { outline: 3px solid #155839; }
+  </style>
+</head>
+<body>
+  <a class="atalho" href="#conteudo">Saltar para o conteúdo</a>
+  <header>
+    <nav aria-label="Principal">
+      <a href="#horarios">Horários</a>
+      <a href="#apoio">Apoio</a>
+    </nav>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <h1>Serviços</h1>
+    <h2 id="horarios">Horários</h2>
+    <p>Segunda a sexta.</p>
+    <h2 id="apoio">Apoio</h2>
+    <a href="mailto:apoio@example.invalid">Enviar mensagem</a>
+  </main>
+</body>
+</html>

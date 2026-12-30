@@ -1,0 +1,8 @@
+Título: Corrigir descrição de instruções do formulário
+Versão afetada: HTML Avançado v1.3
+Exemplo: identificar o código no índice
+Problema: ID referenciado não existe no documento
+Alteração: restaurar referência para instrução adequada
+Verificação: estrutura, árvore de acessibilidade e teclado
+Limitação: combinar leitores de ecrã ainda não testados
+Impacto editorial: avaliar errata ou nova edição

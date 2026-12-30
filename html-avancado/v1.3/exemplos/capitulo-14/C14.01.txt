@@ -1,0 +1,4 @@
+# robots.txt de uma demonstração pública
+User-agent: *
+Disallow: /rascunhos/
+Sitemap: https://biblioteca.example/sitemap.xml

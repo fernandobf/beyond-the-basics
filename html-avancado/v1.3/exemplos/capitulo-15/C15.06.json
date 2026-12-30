@@ -1,0 +1,7 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Library",
+  "name": "Biblioteca Horizonte",
+  "url": "https://biblioteca.example/",
+  "description": "Biblioteca fictícia de aprendizagem."
+}

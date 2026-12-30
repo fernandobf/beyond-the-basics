@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Contacto | Biblioteca Horizonte</title>
+  <meta name="description" content="Experimente o formulário local de demonstração.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#principal">Saltar para o conteúdo</a>
+<header><p class="marca">Biblioteca Horizonte</p>
+<nav aria-label="Principal"><a href="index.html">Início</a>
+<a href="catalogo.html">Catálogo</a>
+<a aria-current="page" href="contacto.html">Contacto</a>
+</nav></header>
+<main id="principal" tabindex="-1">
+<h1>Contacto</h1>
+<p>Esta página é fictícia. Não introduza nome, email, telefone ou outros dados pessoais. A simulação não envia ou guarda informação.</p>
+<noscript><p>Ative JavaScript para simular o pedido. Não existe serviço de envio.</p></noscript>
+<form id="pedido" hidden>
+<fieldset>
+<legend>Serviço sobre o qual pretende saber mais</legend>
+<label><input name="tema" type="radio" value="sala" required> Sala de estudo</label>
+<label><input name="tema" type="radio" value="catalogo"> Catálogo</label>
+</fieldset>
+<p><button type="submit">Simular pedido</button></p>
+</form>
+<p id="resultado" role="status"></p>
+<script src="app.js" defer></script>
+</main>
+<footer><p>Projeto pedagógico fictício. Não é um serviço real.</p></footer>
+</body></html>
