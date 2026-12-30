@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Fundamentos da Web · Ebook gratuito de Fernando Figueroa
+    </title>
+    <meta name="author" content="Fernando Figueroa" />
+    <meta
+      name="description"
+      content="Descubra o que acontece entre um clique e o aparecimento de uma página. Descarregue o ebook gratuito com 15 oficinas e um projeto em HTML, CSS e JavaScript."
+    />
+    <meta
+      property="og:title"
+      content="Fundamentos da Web · Beyond the Basics"
+    />
+    <meta
+      property="og:description"
+      content="90 páginas, 15 oficinas práticas e um projeto para construir. Leia gratuitamente."
+    />
+    <meta property="og:type" content="book" />
+    <meta name="theme-color" content="#f6f8fc" />
+    <link rel="icon" href="media/marca.svg" />
+    <link
+      rel="preload"
+      href="fontes/DMSans_700Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="config.js" defer></script>
+    <script src="pagina.js" defer></script>
+  </head>
+  <body id="topo">
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="dl" viewBox="0 0 24 24">
+        <path
+          d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"
+        />
+      </symbol>
+      <symbol id="livro" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15" />
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24">
+        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="globo" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.6" ry="10" />
+        <path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0" />
+      </symbol>
+      <symbol id="folha" viewBox="0 0 24 24">
+        <path
+          d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM14 2v6h5M8 12h7m-7 4h7"
+        />
+      </symbol>
+      <symbol id="pergunta" viewBox="0 0 24 24">
+        <path
+          d="M4 17a10 10 0 1 1 4 3l-6 2ZM9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 3h.01"
+        />
+      </symbol>
+    </svg>
+    <a href="#principal" class="skip">Saltar para o conteúdo</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#topo"
+          ><img src="media/marca.svg" alt="" width="36" height="36" />Beyond the
+          Basics</a
+        >
+        <nav id="menu" aria-label="Navegação principal">
+          <a href="#livro-info">O livro</a><a href="#conteudo">Conteúdo</a
+          ><a href="#autor">O autor</a><a href="#duvidas">Dúvidas</a>
+        </nav>
+        <a class="btn small" href="#download">Obter ebook grátis</a>
+        <button
+          id="toggle"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Menu"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 6h20M2 12h20M2 18h20" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="principal">
+      <section class="hero" id="livro-info" aria-labelledby="titulo">
+        <div class="wrap intro">
+          <div class="copy">
+            <p class="eyebrow">Ebook gratuito <span></span> Volume 00</p>
+            <h1 id="titulo">Fundamentos<br />da <em>Web</em></h1>
+            <p class="lead">
+              O que acontece entre um clique e uma página no ecrã? Descubra como
+              a Web funciona e construa o seu primeiro site, passo a passo.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#download"
+                ><svg aria-hidden="true"><use href="#dl" /></svg>Receber
+                grátis</a
+              >
+              <a
+                class="watch"
+                id="play"
+                href="media/apresentacao.mp4"
+                aria-haspopup="dialog"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path
+                    d="m10 8 6 4-6 4Z"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg
+                >Ver vídeo <span>1 min</span></a
+              >
+            </div>
+            <p class="note">PDF em português <b>
+          </div>
+          <div class="art">
+            <svg class="orbit" viewBox="0 0 600 560" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="grid"
+                  width="21"
+                  height="21"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="2" cy="2" r="1.45" fill="#8ca6da" />
+                </pattern>
+              </defs>
+              <path
+                d="M82 78h168v146H82zm330 280h125v145H412z"
+                fill="url(#grid)"
+                opacity=".55"
+              />
+              <g fill="none" stroke="#91abed" stroke-width="1.2">
+                <ellipse
+                  cx="300"
+                  cy="280"
+                  rx="292"
+                  ry="160"
+                  transform="rotate(-27 300 280)"
+                />
+                <ellipse
+                  cx="300"
+                  cy="280"
+                  rx="270"
+                  ry="209"
+                  stroke-dasharray="4 7"
+                  transform="rotate(32 300 280)"
+                />
+              </g>
+              <g fill="#2854e9">
+                <circle cx="45" cy="381" r="6" />
+                <circle cx="511" cy="142" r="6" />
+                <circle cx="422" cy="528" r="4" />
+              </g>
+            </svg>
+            <img
+              class="cover"
+              width="1100"
+              height="1661"
+              src="media/capa.webp"
+              fetchpriority="high"
+              alt="Capa de Fundamentos da Web, de Fernando Figueroa"
+            />
+            <span class="token globe"
+              ><svg aria-hidden="true"><use href="#globo" /></svg
+            ></span>
+            <span class="token tag"
+              ><svg aria-hidden="true"><use href="#code" /></svg
+            ></span>
+          </div>
+        </div>
+      </section>
+      <div class="stats">
+        <ul class="wrap">
+          <li>
+            <svg aria-hidden="true"><use href="#folha" /></svg>
+            <div><strong>90</strong> páginas</div>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#livro" /></svg>
+            <div><strong>15</strong> capítulos</div>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#code" /></svg>
+            <div><strong>15</strong> oficinas práticas</div>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#pergunta" /></svg>
+            <div><strong>45</strong> perguntas comentadas</div>
+          </li>
+        </ul>
+      </div>
+      <section class="wrap block split" id="conteudo">
+        <div>
+          <p class="eyebrow">Por dentro do livro</p>
+          <h2>O que vai aprender</h2>
+          <p>
+            A Biblioteca Horizonte tem um problema. A página abre no computador,
+            mas a imagem desaparece no telemóvel. Por onde começaria a
+            investigar?
+          </p>
+          <p>
+            Ao longo das oficinas, vai seguir o percurso de uma página, testar
+            hipóteses e criar um site para esta biblioteca fictícia.
+          </p>
+          <figure>
+            <img
+              src="media/aberto.webp"
+              loading="lazy"
+              width="1450"
+              height="951"
+              alt="Livro aberto no capítulo sobre as responsabilidades de HTML, CSS e JavaScript."
+            />
+            <figcaption>
+              <a href="media/capitulo-8.pdf" target="_blank" rel="noopener"
+                >Ler o capítulo 8 no PDF</a
+              >
+              <span>· pág. 40</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="chapters">
+          <details open>
+            <summary>
+              <span><small>Capítulos 01 – 03</small>Internet e Web</span>
+            </summary>
+            <ol start="1">
+              <li>História da Internet e da Web</li>
+              <li>Internet, Web e serviços digitais</li>
+              <li>Redes, clientes e servidores</li>
+            </ol>
+          </details>
+          <details>
+            <summary>
+              <span><small>Capítulos 04 – 06</small>Do endereço ao ecrã</span>
+            </summary>
+            <ol start="4">
+              <li>Domínios, DNS, endereços IP e URLs</li>
+              <li>HTTP, HTTPS e comunicação na Web</li>
+              <li>Como funciona um navegador</li>
+            </ol>
+          </details>
+          <details>
+            <summary>
+              <span><small>Capítulos 07 – 10</small>As peças de um site</span>
+            </summary>
+            <ol start="7">
+              <li>A tríade da Web</li>
+              <li>Separação de responsabilidades</li>
+              <li>Front-end, back-end e bases de dados</li>
+              <li>Websites, aplicações Web, APIs e serviços</li>
+            </ol>
+          </details>
+          <details>
+            <summary>
+              <span
+                ><small>Capítulos 11 – 14</small>Ferramentas e autonomia</span
+              >
+            </summary>
+            <ol start="11">
+              <li>Alojamento, servidores locais e produção</li>
+              <li>Pensamento computacional e autonomia</li>
+              <li>Ferramentas e ambientes de desenvolvimento</li>
+              <li>Git, GitHub e primeiros passos no versionamento</li>
+            </ol>
+          </details>
+          <details>
+            <summary>
+              <span><small>Capítulo 15</small>Projeto final</span>
+            </summary>
+            <ol start="15">
+              <li>O percurso de aprendizagem do desenvolvedor</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+      <section class="author" id="autor">
+        <div class="wrap block split">
+          <div>
+            <p class="eyebrow">O autor</p>
+            <h2>Fernando <b>Figueroa</b></h2>
+            <p>
+              Sou desenvolvedor e professor em desenvolvimento Web a mais de 20 anos. Contribuidos de grupos de trabalho do W3c  (inserir linkl) Sou
+              licenciado e pós-graduado em ErgoDesign de Interfaces, com foco em Arquitetura de Informação,
+              Usabilidade e Acessbilidade.
+            </p>
+            <a class="contact" href="mailto:fernandobravofigueroa@gmail.com"
+              >fernandobravofigueroa@gmail.com</a
+            >
+          </div>
+          <div class="letter">
+            <h3>Por que escrevi este livro?</h3>
+            <p>
+              Imagine que acabou de criar a sua primeira página. Funciona.
+              Depois muda um ficheiro de pasta e a imagem desaparece. Como
+              descobre o que aconteceu?
+            </p>
+            <p>
+              É essa passagem entre seguir instruções e conseguir explicar uma
+              solução que me interessa como formador. Escrevi este livro para
+              lhe dar espaço para experimentar, errar e descobrir onde procurar
+              respostas.
+            </p>
+            <p>
+              Escolhi disponibilizar este primeiro volume gratuitamente para que
+              qualquer pessoa possa começar.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block split" id="duvidas">
+        <div>
+          <p class="eyebrow">Antes de começar</p>
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>O livro é mesmo gratuito?</summary>
+            <p>
+              Sim. Este volume está disponível na íntegra, sem custos. Pedimos o
+              primeiro nome e o seu melhor e-mail para o envio.
+            </p>
+          </details>
+          <details>
+            <summary>Preciso de saber programar?</summary>
+            <p>
+              Pode começar do zero. Se já trabalha na área, experimente os
+              capítulos 6 a 10 sobre o navegador e a arquitetura de uma
+              aplicação, ou avance para as oficinas.
+            </p>
+          </details>
+          <details>
+            <summary>Posso ler no telemóvel?</summary>
+            <p>
+              Sim. Pode abrir o PDF ou extrair o pacote completo e abrir o
+              ficheiro <code>Leitura.html</code>, que adapta o texto ao ecrã.
+              Para editar os exemplos, recomendamos o computador.
+            </p>
+          </details>
+          <details>
+            <summary>O que preciso de instalar para as oficinas?</summary>
+            <p>
+              Comece com um navegador e um editor de texto. O livro explica
+              quando utilizar um servidor local e inclui uma experiência
+              opcional com Python. Pode aprender os primeiros conceitos sem
+              instalar o Git.
+            </p>
+          </details>
+          <details>
+            <summary>Como acedo aos exemplos de código?</summary>
+            <p>
+              Descarregue o <a href="#download">pacote completo</a>, extraia o
+              ZIP e abra <code>COMECE-AQUI.html</code>. As oficinas 07, 08, 10,
+              11 e 15 incluem ficheiros de apoio.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="collection">
+        <div class="wrap series">
+          <img
+            src="media/html.webp"
+            loading="lazy"
+            alt="Capa de HTML Avançado"
+            width="550"
+            height="816"
+          />
+          <div>
+            <p class="eyebrow">A coleção Beyond the Basics</p>
+            <h2>Depois dos fundamentos</h2>
+            <p>
+              Este ebook gratuito abre uma coleção sobre desenvolvimento Web. O
+              volume seguinte,
+              <strong>HTML Avançado — Muito além das tags</strong>, explora
+              semântica, acessibilidade, SEO e desempenho com 146 exemplos de
+              código.
+            </p>
+            <a
+              href="mailto:fernandobravofigueroa@gmail.com?subject=HTML%20Avan%C3%A7ado%20%E2%80%94%20informa%C3%A7%C3%B5es%20de%20compra"
+              >Ver detalhes do volume 01</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="block" id="download" aria-labelledby="receber">
+        <div class="wrap signup">
+          <div>
+            <p class="eyebrow">Volume 00 · Edição gratuita</p>
+            <h2 id="receber">Receba o seu <br />ebook gratuito</h2>
+            <p>
+              O livro é gratuito. Em troca, pedimos apenas o seu primeiro nome e
+              o seu melhor e-mail para lhe enviar o <strong>Fundamentos da Web</strong>.
+            </p>
+            <p>
+              Receberá o PDF e o pacote completo com a versão HTML e os exemplos
+              para praticar. Também poderá descarregá-los aqui depois de enviar
+              o pedido.
+            </p>
+            <p class="assinatura">
+              Espero que este livro lhe dê confiança para abrir o código de uma
+              página e começar a fazer as suas próprias perguntas.<br /><strong
+                >Fernando Figueroa</strong
+              >
+            </p>
+          </div>
+          <div class="paper">
+            <form id="pedido" method="post" autocomplete="on">
+              <fieldset disabled>
+                <legend>Para onde enviamos o livro?</legend>
+                <label for="nome">Primeiro nome</label>
+                <input
+                  id="nome"
+                  name="nome"
+                  required
+                  autocomplete="given-name"
+                  maxlength="60"
+                  placeholder="Como podemos tratá-lo?"
+                />
+                <label for="email">E-mail</label>
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  required
+                  autocomplete="email"
+                  maxlength="254"
+                  placeholder="nome@exemplo.pt"
+                />
+                <div hidden>
+                  <label
+                    >Deixe em branco<input
+                      name="empresa"
+                      tabindex="-1"
+                      autocomplete="off"
+                  /></label>
+                </div>
+                <label class="check"
+                  ><input type="checkbox" name="leitura" required /><span
+                    >Li a
+                    <a href="privacidade.html" target="_blank" rel="noopener"
+                      >Política de Privacidade</a
+                    >
+                    e compreendo como serão tratados os meus dados para a
+                    entrega do ebook.</span
+                  ></label
+                >
+                <label class="check"
+                  ><input type="checkbox" checked disabled name="marketing" /><span
+                    >Quero receber por e-mail conteúdos, novidades e ofertas da
+                    coleção Beyond the Basics.</span
+                  ></label
+                >
+                <p class="hint">
+                  A sua escolha não afeta o acesso ao ebook. Pode retirar o
+                  consentimento a qualquer momento.
+                </p>
+                <button type="submit" class="btn">
+                  Quero receber o meu ebook grátis
+                </button>
+              </fieldset>
+            </form>
+            <p id="aviso" role="status" aria-live="polite"></p>
+            <noscript
+              ><p>
+                Ative o JavaScript ou solicite o livro por e-mail.
+              </p></noscript
+            >
+            <div id="obrigado" hidden>
+              <h3 tabindex="-1">O seu livro está aqui.</h3>
+              <p id="envio"></p>
+              <a class="btn" href="downloads/Fundamentos_da_Web.pdf" download
+                >Descarregar PDF · 1,3 MB</a
+              >
+              <a
+                class="btn outline"
+                href="downloads/Fundamentos_da_Web_Kit.zip"
+                download
+                >Pacote completo · 1,8 MB</a
+              >
+            </div>
+            <p class="hint ajuda">
+              Precisa de ajuda?
+              <a
+                href="mailto:fernandobravofigueroa@gmail.com?subject=Fundamentos%20da%20Web"
+                >Contacte o autor</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a class="brand" href="#topo"
+          ><img src="media/marca.svg" alt="" width="31" height="31" />Beyond the
+          Basics</a
+        ><a href="privacidade.html">Privacidade</a
+        ><span>© Fernando Figueroa</span
+        ><a href="#topo">Voltar ao início</a>
+      </div>
+    </footer>
+    <dialog id="filme" aria-label="Apresentação do ebook">
+      <form method="dialog">
+        <button aria-label="Fechar vídeo" autofocus>×</button>
+      </form>
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="media/video.webp"
+        aria-label="Fundamentos da Web em um minuto"
+      >
+        <source src="media/apresentacao.mp4" type="video/mp4" />
+        <track
+          kind="captions"
+          src="media/legendas.vtt"
+          srclang="pt-BR"
+          label="Português"
+          default
+        />
+      </video>
+    </dialog>
+  </body>
+</html>
