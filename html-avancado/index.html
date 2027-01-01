@@ -28,7 +28,7 @@
           <a href="#conteudo">Conteúdo</a><a href="#autor">Autor</a
           ><a href="#colecao">Coleção</a><a href="#duvidas">Dúvidas</a>
         </nav>
-        <a class="btn" data-checkout href="https://pay.hotmart.com/S109306136D"
+        <a class="btn" data-checkout data-early-cta href="https://pay.hotmart.com/S109306136D"
           >Adquirir e-book</a
         >
       </div>
@@ -49,6 +49,7 @@
               <a
                 class="btn"
                 data-checkout
+                data-early-cta
                 href="https://pay.hotmart.com/S109306136D"
                 >Quero meu e-book</a
               ><a href="#video">Ver apresentação</a>
@@ -193,6 +194,20 @@
             Confira o preço atualizado, as condições de compra e aplique seu
             cupom na Hotmart.
           </p>
+          <div class="launch-offer" data-campaign hidden>
+            <p class="offer-label">Oferta de lançamento · <span data-discount></span> de desconto</p>
+            <div class="offer-prices">
+              <del data-original-price></del>
+              <strong data-promo-price></strong>
+            </div>
+            <p class="offer-note">Preço de referência em euros, com o cupom aplicado. Confirme o total no checkout.</p>
+            <div class="coupon-box">
+              <code data-coupon></code>
+              <button type="button" class="copy-coupon" data-copy-coupon>Copiar cupom</button>
+            </div>
+            <p class="coupon-status" data-copy-status role="status"></p>
+            <p class="offer-note">Cole o código no campo de cupom da Hotmart antes de pagar.</p>
+          </div>
           <a
             class="btn"
             data-checkout
@@ -286,6 +301,31 @@
         </div>
       </section>
     </main>
+    <dialog class="launch-dialog" id="launch-dialog" aria-labelledby="launch-title" aria-describedby="launch-description">
+      <div class="launch-dialog-body">
+        <button class="launch-close" type="button" aria-label="Fechar oferta" data-close-dialog autofocus>×</button>
+        <div class="launch-dialog-layout">
+          <img class="launch-cover" src="media/capa-oficial.webp" alt="Capa do e-book HTML Avançado" width="1400" height="1120" />
+          <div>
+            <p class="eyebrow">OFERTA DE LANÇAMENTO</p>
+            <h2 id="launch-title"><span data-discount></span> de desconto</h2>
+            <p id="launch-description">HTML Avançado — Muito além das tags</p>
+            <div class="offer-prices">
+              <del data-original-price></del>
+              <strong data-promo-price></strong>
+            </div>
+            <p class="offer-note">Preço de referência em euros com o cupom.</p>
+          </div>
+        </div>
+        <div class="coupon-box">
+          <code data-coupon></code>
+          <button type="button" class="copy-coupon" data-copy-coupon>Copiar cupom</button>
+        </div>
+        <p class="coupon-status" data-copy-status role="status"></p>
+        <p class="offer-note">Cole o cupom no checkout e confirme o valor antes de pagar.</p>
+        <a class="btn launch-buy" data-checkout href="https://pay.hotmart.com/S109306136D">Aproveitar oferta</a>
+      </div>
+    </dialog>
     <footer>
       <div class="wrap bar">
         <span>© Fernando Bravo Figueroa · Beyond the Basics</span
