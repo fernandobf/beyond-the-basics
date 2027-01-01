@@ -1,13 +1,49 @@
-# Beyond the Basics — HTML Avançado
-Site estático, sem dependências de build. Abra index.html ou execute `python -m http.server 8000`.
 
-## Antes de publicar
-- As imagens oficiais da capa e do livro aberto foram incorporadas em WebP. O PDF comercial e o vídeo original não foram incluídos no repositório público.
-- O checkout oficial foi configurado em config.js e nos três links HTML: https://pay.hotmart.com/S109306136D. Teste o pagamento e o cupom antes de publicar.
-- Confirme a paleta, preço, cupom, disponibilidade do produto e vídeo. Não há preço fixo no site para evitar divergência.
-- A página relacionada de Fundamentos é uma versão simplificada com download direto do material gratuito enviado. Se preferir preservar a captura de leads original, substitua o link fundamentos/ pela URL pública da landing original e remova a pasta fundamentos. Nenhum endpoint de coleta foi copiado.
-- Revise a política de privacidade conforme hospedagem e integrações.
+# Beyond the Basics — HTML Avançado
+
+Volume 01 da coleção Beyond the Basics, de Fernando Bravo Figueroa.
+
+## Links oficiais
+
+- [Página oficial do ebook](https://fernandobf.github.io/beyond-the-basics/html-avancado/)
+- [Checkout Hotmart](https://pay.hotmart.com/S109306136D)
+- [Volume gratuito — Fundamentos da Web](https://fernandobf.github.io/beyond-the-basics/fundamentos-da-web/)
+- [Repositório oficial](https://github.com/fernandobf/beyond-the-basics)
+
+## Estrutura
+
+| Arquivo ou pasta | Finalidade |
+| --- | --- |
+| `index.html` | Landing page comercial |
+| `estilo.css` | Estilos e layout responsivo |
+| `config.js` | Checkout e configuração das campanhas promocionais |
+| `media/` | Imagens e recursos visuais |
+| `fontes/` | Tipografia |
+| `privacidade.html` | Política de privacidade |
+| `v1.3/` | Códigos, exemplos, exercícios e laboratórios |
+
+## Campanhas promocionais
+
+As campanhas de desconto são configuradas no arquivo `config.js`.
+
+É possível alterar:
+
+- Estado da campanha;
+- Preço de referência;
+- Percentual de desconto;
+- Código do cupom;
+- Data de expiração;
+- Tempo de apresentação do modal promocional.
+
+As condições anunciadas devem corresponder às condições configuradas na Hotmart.
 
 ## Publicação
-Envie os arquivos à raiz do repositório. Para GitHub Pages: Settings > Pages > Deploy from a branch > main / root. Observe as restrições de uso comercial: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits . Alternativa: Cloudflare Pages.
-Depois de publicar e testar, associe a URL pública em Hotmart > Página do produto > Página externa.
+
+A landing page é hospedada no GitHub Pages, a partir da branch `main`, sem necessidade de compilação.
+
+O PDF comercial é distribuído exclusivamente pelos canais autorizados e não deve ser incluído neste repositório público.
+
+---
+
+Fernando Bravo Figueroa · Autor e curador  
+Beyond the Basics

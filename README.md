@@ -6,7 +6,17 @@
 
 [**Descarregar os exemplos**](https://github.com/fernandobf/beyond-the-basics/archive/refs/heads/main.zip) · [Consultar o código online](https://github.com/fernandobf/beyond-the-basics/tree/main)
 
-Extraia o ZIP completo. Dentro da pasta extraída, abra `COMECE-AQUI.html` no navegador ou escolha o volume abaixo. O ZIP contém apenas material de prática e documentação. Os livros são distribuídos separadamente.
+O repositório reúne os códigos, exemplos, exercícios,
+laboratórios, documentação e recursos complementares
+da coleção Beyond the Basics, incluindo o ebook gratuito
+Fundamentos da Web e as páginas oficiais dos volumes.
+
+Para explorar os materiais localmente, descarregue e
+extraia o repositório, abra o ficheiro COMECE-AQUI.html
+e selecione o volume pretendido.
+
+Os ebooks comerciais são disponibilizados separadamente
+através dos respetivos canais oficiais de distribuição.
 
 | Volume | Ficheiro inicial após a extração | Consultar no GitHub |
 | --- | --- | --- |

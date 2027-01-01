@@ -62,7 +62,7 @@ form.addEventListener('submit', async event => {
       return;
     }
     const success = document.querySelector('#obrigado');
-    let note = demo ? 'Simulação concluída. Estes downloads são reais. Nenhum dado foi enviado.' :
+    let note = demo ? 'Simulação concluída. Este download é real. Nenhum dado foi enviado.' :
       result.mail === 'sent' ? 'Enviámos os links para o seu email. Se necessário, consulte a pasta de spam.' :
       result.mail === 'recent' ? 'Já existe um pedido recente. Pode descarregar o livro abaixo.' :
       'O pedido ficou registado, mas o envio do email não foi confirmado. Descarregue o livro abaixo.';

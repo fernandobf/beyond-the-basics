@@ -11,7 +11,7 @@ Uma página abre no computador, mas a imagem desaparece no telemóvel. Por onde 
 
 ---
 
-<img align="right" width="184" src="./fundamentos-da-web/media/capa.webp" alt="Capa do ebook Fundamentos da Web">
+<img align="right" width="184" src="./media/capa.webp" alt="Capa do ebook Fundamentos da Web">
 
 ## Fundamentos da Web
 
@@ -23,13 +23,13 @@ Ao longo do livro, vai trabalhar com a **Biblioteca Horizonte**, uma biblioteca 
 
 **90 páginas** · **15 capítulos** · **15 oficinas práticas** · **45 perguntas comentadas**
 
-[**Ler o capítulo 8 em PDF**](./fundamentos-da-web/media/capitulo-8.pdf) · [Ver a apresentação de 1 minuto](./fundamentos-da-web/media/apresentacao.mp4)
+[**Ler o capítulo 8 em PDF**](./media/capitulo-8.pdf) · [Ver a apresentação de 1 minuto](./media/apresentacao.mp4)
 
 <br clear="right">
 
 ### Uma experiência para começar
 
-Abra a [amostra do livro](./fundamentos-da-web/media/capitulo-8.pdf) e imagine que a biblioteca quer alterar o botão de reserva. Qual seria o primeiro ficheiro a consultar em cada situação?
+Abra a [amostra do livro](./media/capitulo-8.pdf) e imagine que a biblioteca quer alterar o botão de reserva. Qual seria o primeiro ficheiro a consultar em cada situação?
 
 | Pedido da biblioteca | Por onde começar | O que verificar |
 | --- | --- | --- |
@@ -41,9 +41,10 @@ A oficina do capítulo 8 propõe separar estas responsabilidades em três fichei
 
 ### Como obter o livro e os exemplos
 
-1. Na página de *Fundamentos da Web*, escolha **Receber grátis**. A subscrição de novidades é opcional.
-2. Escolha o **PDF** para ler ou o **pacote completo** para ter também a edição em HTML e os exemplos de código.
-3. Extraia o pacote e abra `COMECE-AQUI.html` no navegador. As oficinas 07, 08, 10, 11 e 15 incluem ficheiros de apoio.
+1. Aceda à [página oficial de Fundamentos da Web](https://fernandobf.github.io/beyond-the-basics/fundamentos-da-web/) e solicite gratuitamente o ebook.
+2. Receba o livro em formato PDF.
+3. Consulte os códigos, exemplos e exercícios no [repositório oficial](https://github.com/fernandobf/beyond-the-basics).
+4. Siga as instruções e referências apresentadas ao longo do ebook.
 
 Também pode [pedir o ebook diretamente ao autor](mailto:fernandobravofigueroa@gmail.com?subject=Fundamentos%20da%20Web%20-%20pedido%20do%20ebook).
 
@@ -51,7 +52,7 @@ Também pode [pedir o ebook diretamente ao autor](mailto:fernandobravofigueroa@g
 
 | Volume | Título | Temas | Acesso |
 | --- | --- | --- | --- |
-| 00 | **Fundamentos da Web** | Internet, HTTP, navegador, HTML, CSS, JavaScript e Git | [Capítulo gratuito](./fundamentos-da-web/media/capitulo-8.pdf) |
+| 00 | **Fundamentos da Web** | Internet, HTTP, navegador, HTML, CSS, JavaScript e Git | [Capítulo gratuito](./media/capitulo-8.pdf) |
 | 01 | **HTML Avançado — Muito além das tags** | Semântica, formulários, acessibilidade, SEO e desempenho | [Informações sobre a edição comercial](mailto:fernandobravofigueroa@gmail.com?subject=HTML%20Avan%C3%A7ado%20-%20informa%C3%A7%C3%B5es) |
 
 ## Sobre o autor
@@ -67,14 +68,14 @@ Encontrou uma explicação pouco clara, um erro de código ou uma barreira de ac
 <details>
 <summary><strong>Estrutura do repositório e execução local</strong></summary>
 
-Cada volume tem a sua própria pasta. A pasta [fundamentos-da-web](./fundamentos-da-web/) contém a página de apresentação do volume gratuito.
+Cada volume tem a sua própria pasta. A pasta [fundamentos-da-web](./) contém a página de apresentação do volume gratuito.
 
 | Caminho | Conteúdo |
 | --- | --- |
 | `index.html` | Página do ebook, capítulos e formulário |
 | `estilo.css` e `pagina.js` | Apresentação e interações da página |
 | `media/` | Capas, vídeo, legendas e amostra em PDF |
-| `downloads/` | Ebook gratuito e pacote de exercícios |
+| `downloads/` | Ebook gratuito em PDF |
 | `fontes/` | Tipografia e respetiva licença |
 | `privacidade.html` | Informação sobre o tratamento de dados |
 | `config.js` | Endereço público da aplicação Web que recebe os pedidos |
